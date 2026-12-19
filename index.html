@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>탁스픽 추천템 모음</title>
+  <style>
+    :root {
+      --bg: #f6f3ee;
+      --surface: #ffffff;
+      --surface-soft: #efeae2;
+      --ink: #1b1917;
+      --muted: #6c665f;
+      --accent: #2c5f4c;
+      --accent-ink: #ffffff;
+      --border: rgba(27, 25, 23, 0.08);
+      --shadow: 0 8px 24px rgba(27, 25, 23, 0.06);
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #141311;
+        --surface: #1e1c19;
+        --surface-soft: #272420;
+        --ink: #f3efe9;
+        --muted: #a69f96;
+        --accent: #52a483;
+        --accent-ink: #0d1612;
+        --border: rgba(243, 239, 233, 0.1);
+        --shadow: 0 10px 28px rgba(0, 0, 0, 0.35);
+      }
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, sans-serif;
+      line-height: 1.5;
+    }
+
+    .wrap {
+      max-width: 520px;
+      margin: 0 auto;
+      padding: 28px 18px calc(40px + env(safe-area-inset-bottom));
+    }
+
+    .header {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      padding-bottom: 22px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 20px;
+    }
+
+    .avatar {
+      width: 78px;
+      height: 78px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 2px solid var(--surface);
+      box-shadow: var(--shadow);
+      margin-bottom: 12px;
+    }
+
+    .brand-handle {
+      font-family: 'Barlow Condensed', 'Pretendard', sans-serif;
+      font-size: 13px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+
+    h1 {
+      margin: 0 0 6px;
+      font-size: 21px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+
+    .bio {
+      margin: 0;
+      font-size: 13.5px;
+      color: var(--muted);
+      max-width: 320px;
+    }
+
+    .section-label {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--muted);
+      letter-spacing: 0.04em;
+      margin: 0 0 12px;
+      padding: 0 2px;
+    }
+
+    .cards {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .item-card {
+      display: flex;
+      flex-direction: column;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 14px;
+      box-shadow: var(--shadow);
+      text-decoration: none;
+      color: inherit;
+      transition: transform 0.14s ease, box-shadow 0.14s ease;
+    }
+
+    .item-card:active {
+      transform: scale(0.985);
+    }
+
+    .item-top {
+      display: flex;
+      gap: 14px;
+      align-items: center;
+    }
+
+    .thumb {
+      width: 84px;
+      height: 84px;
+      border-radius: 12px;
+      object-fit: cover;
+      flex-shrink: 0;
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+    }
+
+    .meta {
+      min-width: 0;
+      flex: 1;
+    }
+
+    .badge-row {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      margin-bottom: 5px;
+      flex-wrap: wrap;
+    }
+
+    .badge {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 600;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: var(--surface-soft);
+      color: var(--muted);
+    }
+
+    .badge.new {
+      background: rgba(44, 95, 76, 0.12);
+      color: var(--accent);
+    }
+
+    .title {
+      margin: 0 0 4px;
+      font-size: 15.5px;
+      font-weight: 700;
+      letter-spacing: -0.015em;
+      line-height: 1.35;
+    }
+
+    .desc {
+      margin: 0;
+      font-size: 13px;
+      color: var(--muted);
+      line-height: 1.4;
+    }
+
+    .cta-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-top: 12px;
+      padding-top: 11px;
+      border-top: 1px solid var(--border);
+    }
+
+    .price {
+      font-size: 14.5px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+
+    .cta-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      background: var(--accent);
+      color: var(--accent-ink);
+      font-size: 13px;
+      font-weight: 600;
+      padding: 8px 14px;
+      border-radius: 10px;
+    }
+
+    .footer {
+      margin-top: 26px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+      text-align: center;
+      font-size: 11.5px;
+      color: var(--muted);
+      line-height: 1.6;
+    }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <header class="header">
+      <img class="avatar" src="avatar.png" alt="taks.pick 프로필" />
+      <div class="brand-handle">@taks.pick</div>
+      <h1>탁스픽 · 데스크테리어 &amp; 살림템</h1>
+      <p class="bio">직접 고른 가성비 IT · 데스크 · 집 인테리어 추천템만 모았어요.</p>
+    </header>
+
+    <div class="section-label">
+      <span>PICKED ITEMS</span>
+      <span>총 9개</span>
+    </div>
+
+    <section class="cards">
+      <a class="item-card" href="https://link.coupang.com/a/jyyZDLWJky" target="_blank" rel="noopener noreferrer">
+        <div class="item-top">
+          <img class="thumb" src="gan-charger.jpg" alt="팬톤 접지형 GaN 65W 3포트 충전기" />
+          <div class="meta">
+            <div class="badge-row">
+              <span class="badge new">1번 · 릴스 소개템</span>
+              <span class="badge">쿠팡</span>
+            </div>
+            <h2 class="title">팬톤 접지형 GaN 65W 3포트 멀티충전기</h2>
+            <p class="desc">팜레스트 찌릿함 잡는 접지형 + 케이블 실시간 W 표시</p>
+          </div>
+        </div>
+        <div class="cta-row">
+          <span class="price">19,900원대</span>
+          <span class="cta-btn">최저가 보러가기 →</span>
+        </div>
+      </a>
+
+      <a class="item-card" href="https://link.coupang.com/a/jyyWs8taHA" target="_blank" rel="noopener noreferrer">
+        <div class="item-top">
+          <img class="thumb" src="monitor-stand.jpg" alt="즈이리빙 2단 모니터 받침대" />
+          <div class="meta">
+            <div class="badge-row">
+              <span class="badge new">2번 · 스레드 소개템</span>
+              <span class="badge">쿠팡</span>
+            </div>
+            <h2 class="title">즈이리빙 2단 모니터 받침대</h2>
+            <p class="desc">키보드·노트북 수납까지 한 번에 정리되는 데스크 필수템</p>
+          </div>
+        </div>
+        <div class="cta-row">
+          <span class="price">24,800원대</span>
+          <span class="cta-btn">최저가 보러가기 →</span>
+        </div>
+      </a>
+
+      <a class="item-card" href="https://link.coupang.com/a/jzonyJYfy8" target="_blank" rel="noopener noreferrer">
+        <div class="item-top">
+          <img class="thumb" src="lexon-luma.jpg" alt="렉슨 LUMA S 무선 조명" />
+          <div class="meta">
+            <div class="badge-row">
+              <span class="badge new">3번 · 릴스 소개템</span>
+              <span class="badge">쿠팡</span>
+            </div>
+            <h2 class="title">렉슨 LUMA S 무선 조명</h2>
+            <p class="desc">터치 한 번에 9가지 색 · 최대 12시간 무선 사용</p>
+          </div>
+        </div>
+        <div class="cta-row">
+          <span class="price">50,000원</span>
+          <span class="cta-btn">최저가 보러가기 →</span>
+        </div>
+      </a>
+
+      <a class="item-card" href="https://link.coupang.com/a/jzoaF92nJs" target="_blank" rel="noopener noreferrer">
+        <div class="item-top">
+          <img class="thumb" src="hamilton-steamer.jpg" alt="해밀턴비치 진공 흡착 스팀다리미 HB11710" />
+          <div class="meta">
+            <div class="badge-row">
+              <span class="badge new">4번 · 릴스 소개템</span>
+              <span class="badge">쿠팡</span>
+            </div>
+            <h2 class="title">해밀턴비치 진공 흡착 스팀다리미 HB11710</h2>
+            <p class="desc">옷걸이에 건 채 한 손으로 · 1,300W 고온 스팀</p>
+          </div>
+        </div>
+        <div class="cta-row">
+          <span class="price">138,000원</span>
+          <span class="cta-btn">최저가 보러가기 →</span>
+        </div>
+      </a>
+
+      <a class="item-card" href="https://link.coupang.com/a/jzsNYF6gz6" target="_blank" rel="noopener noreferrer">
+        <div class="item-top">
+          <img class="thumb" src="spigen-ef223ms.jpg" alt="슈피겐 Qi2 3in1 전동 무선충전기 EF223MS" />
+          <div class="meta">
+            <div class="badge-row">
+              <span class="badge new">5번 · 릴스 소개템</span>
+              <span class="badge">쿠팡</span>
+            </div>
+            <h2 class="title">슈피겐 Qi2 3in1 전동 무선충전기 EF223MS</h2>
+            <p class="desc">터치하면 워치·이어폰 트레이가 전동으로 스르륵 · 30W 이상 PD 어댑터 별매</p>
+          </div>
+        </div>
+        <div class="cta-row">
+          <span class="price">66,000원</span>
+          <span class="cta-btn">최저가 보러가기 →</span>
+        </div>
+      </a>
+
+      <a class="item-card" href="https://naver.me/5Yo0NrGl" target="_blank" rel="noopener noreferrer">
+        <div class="item-top">
+          <img class="thumb" src="jmw-dryer.jpg" alt="JMW M5001A PLUS PRO 항공모터 헤어 드라이기" />
+          <div class="meta">
+            <div class="badge-row">
+              <span class="badge new">6번 · 릴스 소개템</span>
+              <span class="badge">네이버</span>
+            </div>
+            <h2 class="title">JMW M5001A PLUS PRO 항공모터 헤어 드라이기</h2>
+            <p class="desc">1700W BLDC 항공모터 · 미열 없는 진짜 냉풍 Push Lock · 리뷰 17,040개 평점 4.88</p>
+          </div>
+        </div>
+        <div class="cta-row">
+          <span class="price">85,000원 · 12/25까지 쿠폰 시 66,000원</span>
+          <span class="cta-btn">최저가 보러가기 →</span>
+        </div>
+      </a>
+
+      <a class="item-card" href="https://ozip.me/K2ePVCb?af" target="_blank" rel="noopener noreferrer">
+        <div class="item-top">
+          <img class="thumb" src="indus-heater.jpg" alt="인더스 파티션 발히터 (+담요)" />
+          <div class="meta">
+            <div class="badge-row">
+              <span class="badge new">7번 · 릴스 소개템</span>
+              <span class="badge">오늘의집</span>
+            </div>
+            <h2 class="title">인더스 파티션 발히터 (+담요)</h2>
+            <p class="desc">소음 없이 은은한 3면 파티션 · 155W 저전력 · 3·6·9시간 타이머 · 45도 전도 자동 차단 · 담요 증정 · 리뷰 2,758개 1위</p>
+          </div>
+        </div>
+        <div class="cta-row">
+          <span class="price">38,900원 · 정가 69,000원 43% 할인</span>
+          <span class="cta-btn">최저가 보러가기 →</span>
+        </div>
+      </a>
+
+      <a class="item-card" href="https://ozip.me/BA9UNj7?af" target="_blank" rel="noopener noreferrer">
+        <div class="item-top">
+          <img class="thumb" src="lumena-warmer.jpg" alt="루메나 WARMER FRAME 벽걸이 욕실 온풍기" />
+          <div class="meta">
+            <div class="badge-row">
+              <span class="badge new">8번 · 릴스 소개템</span>
+              <span class="badge">오늘의집</span>
+            </div>
+            <h2 class="title">루메나 WARMER FRAME 벽걸이 욕실 온풍기</h2>
+            <p class="desc">무타공 설치 · 샤워 전 5분 예열 · IP24 생활방수 · 3단 온풍 · 타이머 · 무드등 · 네이버 리뷰 4,340건 평점 4.81</p>
+          </div>
+        </div>
+        <div class="cta-row">
+          <span class="price">139,000원 · 오늘의집 쿠폰 시 129,000원</span>
+          <span class="cta-btn">최저가 보러가기 →</span>
+        </div>
+      </a>
+
+      <a class="item-card" href="https://naver.me/F05hjmNO" target="_blank" rel="noopener noreferrer">
+        <div class="item-top">
+          <img class="thumb" src="oa-humidifier.jpg" alt="오아 플렌티플렛 4L 접이식 가습기" />
+          <div class="meta">
+            <div class="badge-row">
+              <span class="badge new">9번 · 릴스 소개템</span>
+              <span class="badge">네이버</span>
+            </div>
+            <h2 class="title">오아 플렌티플렛 4L 접이식 가습기</h2>
+            <p class="desc">215mm → 120mm로 납작하게 접히는 4L 대용량 · 상부 급수 · AUTO 습도 조절 · 36dB 저소음 · 무드등 · 무게 1.1kg · 소비전력 25W · 리뷰 3,939건 평점 4.87</p>
+          </div>
+        </div>
+        <div class="cta-row">
+          <span class="price">64,000원 · 정가 68,000원 5% 할인</span>
+          <span class="cta-btn">최저가 보러가기 →</span>
+        </div>
+      </a>
+    </section>
+
+    <footer class="footer">
+      ※ 쿠팡 파트너스·네이버 쇼핑 커넥트·오늘의집 큐레이터 활동의 일환으로 일정액의 수수료를 제공받습니다.<br />
+      가격 및 재고는 판매처 사정에 따라 실시간으로 달라질 수 있어요.
+    </footer>
+  </main>
+</body>
+</html>
