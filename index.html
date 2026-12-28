@@ -1685,6 +1685,10 @@
       function scrollToTarget(target, smooth) {
         if (!target) return;
         var offset = (tabsBar ? tabsBar.offsetHeight : 0) + 10;
+        if (activeTab === 'items') {
+          var filtersEl = document.querySelector('.filters');
+          if (filtersEl) offset += filtersEl.offsetHeight;
+        }
         var y = target.getBoundingClientRect().top + window.pageYOffset - offset;
         window.scrollTo({ top: Math.max(0, y), behavior: smooth ? 'smooth' : 'auto' });
       }
