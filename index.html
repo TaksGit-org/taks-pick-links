@@ -18,6 +18,7 @@
       --border: rgba(27, 25, 23, 0.08);
       --shadow: 0 8px 24px rgba(27, 25, 23, 0.06);
       --focus-ring: rgba(44, 95, 76, 0.16);
+      --tabs-h: 73px;
     }
 
     @media (prefers-color-scheme: dark) {
@@ -236,7 +237,7 @@
     /* 검색 · 카테고리 필터 */
     .filters {
       position: sticky;
-      top: 0;
+      top: var(--tabs-h, 73px);
       z-index: 20;
       margin: 0 -18px 18px;
       padding: 12px 18px;
@@ -405,6 +406,344 @@
     .empty-reset:active {
       transform: scale(0.97);
     }
+
+    /* 메인 탭 · 꿈꾸는 집 */
+    .main-tabs {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      margin: 0 -18px 18px;
+      padding: 10px 18px;
+      background: var(--bg);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .tab-track {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4px;
+      padding: 4px;
+      background: var(--surface-soft);
+      border-radius: 14px;
+    }
+
+    .main-tab {
+      min-height: 44px;
+      border: 0;
+      border-radius: 10px;
+      background: transparent;
+      color: var(--muted);
+      font-family: inherit;
+      font-size: 14.5px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      cursor: pointer;
+      -webkit-appearance: none;
+      appearance: none;
+      transition: background-color 0.16s ease, color 0.16s ease, box-shadow 0.16s ease, transform 0.1s ease;
+    }
+
+    .main-tab:active {
+      transform: scale(0.97);
+    }
+
+    .main-tab.active {
+      background: var(--accent);
+      color: var(--accent-ink);
+      box-shadow: 0 4px 12px rgba(44, 95, 76, 0.18);
+    }
+
+    .episodes {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .ep-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      box-shadow: var(--shadow);
+      overflow: hidden;
+      transition: border-color 0.16s ease;
+    }
+
+    .ep-card.open {
+      border-color: rgba(44, 95, 76, 0.3);
+    }
+
+    .ep-head {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      width: 100%;
+      min-height: 44px;
+      padding: 16px;
+      border: 0;
+      background: transparent;
+      color: inherit;
+      font-family: inherit;
+      text-align: left;
+      cursor: pointer;
+      -webkit-appearance: none;
+      appearance: none;
+    }
+
+    .ep-head:active {
+      background: var(--surface-soft);
+    }
+
+    .ep-head-main {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      flex: 1;
+      min-width: 0;
+    }
+
+    .ep-kicker {
+      align-self: flex-start;
+      display: inline-block;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: rgba(44, 95, 76, 0.12);
+      color: var(--accent);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      line-height: 1.4;
+    }
+
+    .ep-name {
+      font-size: 16px;
+      font-weight: 700;
+      letter-spacing: -0.015em;
+      line-height: 1.35;
+    }
+
+    .ep-hint {
+      font-size: 12.5px;
+      color: var(--muted);
+      line-height: 1.4;
+    }
+
+    .ep-chevron {
+      flex: 0 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      background: var(--surface-soft);
+      color: var(--muted);
+      transition: transform 0.2s ease, background-color 0.2s ease, color 0.2s ease;
+    }
+
+    .ep-card.open .ep-chevron {
+      transform: rotate(180deg);
+      background: var(--accent);
+      color: var(--accent-ink);
+    }
+
+    .ep-body {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin: 0 16px;
+      padding: 14px 0 16px;
+      border-top: 1px solid var(--border);
+      animation: ep-fade 0.22s ease;
+    }
+
+    @keyframes ep-fade {
+      from { opacity: 0; transform: translateY(-4px); }
+      to { opacity: 1; transform: none; }
+    }
+
+    .ep-note {
+      margin: 0;
+      padding: 9px 11px;
+      border-radius: 10px;
+      background: var(--surface-soft);
+      color: var(--muted);
+      font-size: 12.5px;
+      line-height: 1.5;
+    }
+
+    .ep-cta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      min-height: 48px;
+      padding: 12px 15px;
+      border-radius: 13px;
+      background: var(--accent);
+      color: var(--accent-ink);
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      line-height: 1.35;
+      box-shadow: 0 8px 18px rgba(44, 95, 76, 0.18);
+      transition: transform 0.12s ease;
+    }
+
+    .ep-cta:active,
+    .ep-ig:active,
+    .ep-item:active {
+      transform: scale(0.985);
+    }
+
+    .ep-cta-label {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .ep-cta-arrow {
+      flex: 0 0 auto;
+      font-size: 16px;
+    }
+
+    .ep-ig {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      min-height: 44px;
+      padding: 10px 15px;
+      border: 1px solid var(--border);
+      border-radius: 13px;
+      background: var(--surface-soft);
+      color: var(--ink);
+      text-decoration: none;
+      font-size: 13.5px;
+      font-weight: 600;
+      transition: transform 0.12s ease;
+    }
+
+    .ep-items {
+      list-style: none;
+      margin: 2px 0 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .ep-item {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      padding: 12px 13px;
+      border: 1px solid transparent;
+      border-radius: 13px;
+      background: var(--surface-soft);
+      color: inherit;
+      text-decoration: none;
+      transition: transform 0.12s ease, border-color 0.12s ease;
+    }
+
+    .ep-item:active {
+      border-color: var(--accent);
+    }
+
+    .ep-item-top {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .ep-item-num {
+      font-family: 'Barlow Condensed', 'Pretendard', sans-serif;
+      font-size: 16px;
+      font-weight: 700;
+      line-height: 1;
+      color: var(--accent);
+    }
+
+    .ep-item-store {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--muted);
+    }
+
+    .ep-item-price {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .ep-item-price::before {
+      content: '·';
+      margin-right: 6px;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .ep-item-arrow {
+      margin-left: auto;
+      color: var(--accent);
+      font-size: 15px;
+      font-weight: 700;
+      line-height: 1;
+    }
+
+    .ep-item-title {
+      font-size: 14.5px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      line-height: 1.4;
+      overflow-wrap: anywhere;
+    }
+
+    .ep-item-foot {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .ep-warn {
+      display: inline-block;
+      padding: 3px 9px;
+      border-radius: 8px;
+      background: rgba(180, 83, 9, 0.1);
+      color: #7c4308;
+      font-size: 11.5px;
+      font-weight: 600;
+      line-height: 1.45;
+      overflow-wrap: anywhere;
+    }
+
+    .ep-disclosure {
+      margin: 2px 0 0;
+      padding-top: 10px;
+      border-top: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 11px;
+      line-height: 1.55;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      .ep-card.open {
+        border-color: rgba(82, 164, 131, 0.42);
+      }
+
+      .ep-kicker {
+        background: rgba(82, 164, 131, 0.16);
+      }
+
+      .ep-warn {
+        background: rgba(232, 176, 107, 0.14);
+        color: #e8b06b;
+      }
+
+      .main-tab.active {
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+      }
+    }
   </style>
 </head>
 <body>
@@ -416,6 +755,14 @@
       <p class="bio">직접 고른 가성비 IT · 데스크 · 집 인테리어 추천템만 모았어요.</p>
     </header>
 
+    <nav class="main-tabs" id="mainTabs" aria-label="메인 탭">
+      <div class="tab-track" role="tablist" aria-label="메인 탭">
+        <button class="main-tab active" type="button" role="tab" id="tabItems" data-tab="items" aria-selected="true" aria-controls="panelItems">단품 템</button>
+        <button class="main-tab" type="button" role="tab" id="tabDream" data-tab="dream" aria-selected="false" aria-controls="panelDream">꿈꾸는 집</button>
+      </div>
+    </nav>
+
+    <section class="panel" id="panelItems" role="tabpanel" aria-labelledby="tabItems">
     <div class="filters">
       <div class="search-box" role="search">
         <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
@@ -1022,6 +1369,16 @@
       <p class="empty-desc">다른 번호나 상품명으로 찾아보세요.</p>
       <button class="empty-reset" id="resetBtn" type="button">검색·필터 초기화</button>
     </div>
+    </section>
+
+    <!-- 꿈꾸는 집: EP.2 ~ EP.50 추가는 index.html 하단 스크립트의 DREAM_EPISODES 배열에 객체 1개를 추가하면 자동 반영됩니다. -->
+    <section class="panel" id="panelDream" role="tabpanel" aria-labelledby="tabDream" hidden>
+      <div class="section-label">
+        <span>DREAM HOME</span>
+        <span id="episodeCountLabel" aria-live="polite">총 1편</span>
+      </div>
+      <div class="episodes" id="episodes"></div>
+    </section>
 
     <footer class="footer">
       ※ 쿠팡 파트너스·네이버 쇼핑 커넥트·오늘의집 큐레이터 활동의 일환으로 일정액의 수수료를 제공받습니다.<br />
@@ -1151,6 +1508,274 @@
       });
 
       render();
+
+      // ===== 메인 탭 · 꿈꾸는 집 =====
+      var tabsBar = document.getElementById('mainTabs');
+      var tabBtns = Array.prototype.slice.call(document.querySelectorAll('.main-tab'));
+      var panelItems = document.getElementById('panelItems');
+      var panelDream = document.getElementById('panelDream');
+      var episodesWrap = document.getElementById('episodes');
+      var episodeCountLabel = document.getElementById('episodeCountLabel');
+      var activeTab = 'items';
+
+      // ▼ 꿈꾸는 집 에피소드 목록: EP.2 ~ EP.50은 이 배열에 객체 1개만 추가하면 [꿈꾸는 집] 탭에 자동 반영됩니다.
+      //   · id: 소문자·숫자 (예: 'ep2') — 해시 딥링크(#ep2)와 아코디언 카드에 사용
+      //   · episode 번호가 큰 에피소드가 자동으로 맨 위에 정렬됩니다. (최신순)
+      //   · 배송비가 따로 붙는 상품은 badge에 배송 조건을 반드시 적습니다.
+      var DREAM_EPISODES = [
+        {
+          id: 'ep1',
+          episode: 'EP.1',
+          badge: '꿈꾸는 집 EP.1',
+          title: '아들방 벙커침대 변신 (가구 7종)',
+          note: "※ 영상 속 실제 제품이 아닌 '비슷한 제품'으로 정리했습니다.",
+          blog: {
+            label: '전체 7종 상세·배송비·후기 블로그에서 보기',
+            url: 'https://blog.naver.com/mypickitem/224533764185'
+          },
+          instagram: {
+            label: '인스타 캐러셀 보기',
+            url: 'https://www.instagram.com/p/DhepJD1j5mA/'
+          },
+          items: [
+            { name: '엔아이 갤러리 무드 유리도어 빌트인 붙박이장 조명형', store: '오늘의집', price: '20만 원대', badge: '서울·경기 외 차등 배송', url: 'https://ozip.me/yS19hpa?af' },
+            { name: '골든스트릿 레벨업 E0 수납계단형 철제 벙커침대 SS 블랙', store: '오늘의집', price: '30만 원대', badge: '배송비 5만 원 착불', url: 'https://ozip.me/hnkrSuM?af' },
+            { name: '우아미가구 네우 3단 광폭 와이드 서랍장 1200', store: '쿠팡', price: '20만 원대', badge: '그레이 옵션 없음', url: 'https://link.coupang.com/a/jP0wtGde1s' },
+            { name: '투에스리빙 게이밍 컴퓨터 책상 1600', store: '쿠팡', price: '7만 원대', badge: '블랙1600 일시품절 · 우드 재고 있음', url: 'https://link.coupang.com/a/jP0zZ6dUGG' },
+            { name: '레퓰리 게이밍 의자 리클라이너 블랙', store: '쿠팡', price: '10만 원대', badge: '동일 상품 대체 링크', url: 'https://link.coupang.com/a/jP09dMrpiC' },
+            { name: 'POVEST 북유럽 기하학 패턴 러그 160×230 그레이', store: '쿠팡', price: '3만 원대', badge: '가팡 D-01 대체 추천', url: 'https://link.coupang.com/a/jP0OnF5Iuy' },
+            { name: '머블 원목 벽선반 무지주 무타공', store: '오늘의집', price: '1만 원대', badge: '배송비 3천 원 별도', url: 'https://ozip.me/jO8GGSc?af' }
+          ],
+          disclosure: '일부 링크는 쿠팡 파트너스·오늘의집 큐레이터 활동으로 일정액의 수수료를 제공받습니다. 가격·재고는 수시 변동됩니다.'
+        }
+      ];
+
+      function el(tag, className, text) {
+        var node = document.createElement(tag);
+        if (className) node.className = className;
+        if (text !== undefined && text !== null) node.textContent = text;
+        return node;
+      }
+
+      function episodeNumber(ep) {
+        var match = String(ep.id || '').match(/(\d+)/);
+        return match ? Number(match[1]) : 0;
+      }
+
+      var episodes = DREAM_EPISODES.slice().sort(function (a, b) {
+        return episodeNumber(b) - episodeNumber(a);
+      });
+
+      function renderEpisodes() {
+        episodesWrap.innerHTML = '';
+        episodes.forEach(function (ep) {
+          var card = el('article', 'ep-card');
+          card.id = ep.id;
+          card.setAttribute('data-episode', ep.id);
+
+          var head = el('button', 'ep-head');
+          head.type = 'button';
+          head.setAttribute('aria-expanded', 'false');
+          head.setAttribute('aria-controls', ep.id + '-body');
+
+          var headMain = el('span', 'ep-head-main');
+          headMain.appendChild(el('span', 'ep-kicker', ep.badge));
+          headMain.appendChild(el('span', 'ep-name', ep.episode + ' ' + ep.title));
+          headMain.appendChild(el('span', 'ep-hint', '아이템 ' + ep.items.length + '종 정리'));
+          head.appendChild(headMain);
+
+          var chevron = el('span', 'ep-chevron');
+          chevron.setAttribute('aria-hidden', 'true');
+          chevron.innerHTML = '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>';
+          head.appendChild(chevron);
+
+          var body = el('div', 'ep-body');
+          body.id = ep.id + '-body';
+          body.hidden = true;
+
+          body.appendChild(el('p', 'ep-note', ep.note));
+
+          if (ep.blog) {
+            var blogLink = el('a', 'ep-cta');
+            blogLink.href = ep.blog.url;
+            blogLink.target = '_blank';
+            blogLink.rel = 'noopener noreferrer';
+            blogLink.appendChild(el('span', 'ep-cta-label', ep.blog.label));
+            var blogArrow = el('span', 'ep-cta-arrow', '→');
+            blogArrow.setAttribute('aria-hidden', 'true');
+            blogLink.appendChild(blogArrow);
+            body.appendChild(blogLink);
+          }
+
+          if (ep.instagram) {
+            var igLink = el('a', 'ep-ig');
+            igLink.href = ep.instagram.url;
+            igLink.target = '_blank';
+            igLink.rel = 'noopener noreferrer';
+            igLink.appendChild(el('span', 'ep-cta-label', ep.instagram.label));
+            var igArrow = el('span', 'ep-cta-arrow', '→');
+            igArrow.setAttribute('aria-hidden', 'true');
+            igLink.appendChild(igArrow);
+            body.appendChild(igLink);
+          }
+
+          var list = el('ol', 'ep-items');
+          ep.items.forEach(function (item, index) {
+            var li = document.createElement('li');
+            var link = el('a', 'ep-item');
+            link.href = item.url;
+            link.target = '_blank';
+            link.rel = 'noopener noreferrer';
+
+            var top = el('span', 'ep-item-top');
+            top.appendChild(el('span', 'ep-item-num', String(index + 1)));
+            top.appendChild(el('span', 'ep-item-store', item.store));
+            top.appendChild(el('span', 'ep-item-price', item.price));
+            var itemArrow = el('span', 'ep-item-arrow', '→');
+            itemArrow.setAttribute('aria-hidden', 'true');
+            top.appendChild(itemArrow);
+            link.appendChild(top);
+
+            link.appendChild(el('span', 'ep-item-title', item.name));
+
+            if (item.badge) {
+              var foot = el('span', 'ep-item-foot');
+              foot.appendChild(el('span', 'ep-warn', item.badge));
+              link.appendChild(foot);
+            }
+
+            li.appendChild(link);
+            list.appendChild(li);
+          });
+          body.appendChild(list);
+
+          if (ep.disclosure) {
+            body.appendChild(el('p', 'ep-disclosure', ep.disclosure));
+          }
+
+          head.addEventListener('click', function () {
+            toggleEpisode(card, !card.classList.contains('open'));
+          });
+
+          card.appendChild(head);
+          card.appendChild(body);
+          episodesWrap.appendChild(card);
+        });
+
+        episodeCountLabel.textContent = '총 ' + episodes.length + '편';
+      }
+
+      function toggleEpisode(card, open) {
+        var allCards = Array.prototype.slice.call(episodesWrap.querySelectorAll('.ep-card'));
+        allCards.forEach(function (item) {
+          var isOpen = item === card && open;
+          item.classList.toggle('open', isOpen);
+          var head = item.querySelector('.ep-head');
+          var body = item.querySelector('.ep-body');
+          if (head) head.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+          if (body) body.hidden = !isOpen;
+        });
+      }
+
+      function syncTabsHeight() {
+        if (!tabsBar) return;
+        document.documentElement.style.setProperty('--tabs-h', tabsBar.offsetHeight + 'px');
+      }
+
+      function scrollToTarget(target, smooth) {
+        if (!target) return;
+        var offset = (tabsBar ? tabsBar.offsetHeight : 0) + 10;
+        var y = target.getBoundingClientRect().top + window.pageYOffset - offset;
+        window.scrollTo({ top: Math.max(0, y), behavior: smooth ? 'smooth' : 'auto' });
+      }
+
+      function isDreamHash(hash) {
+        return /^#(dream|ep)/i.test(hash || '');
+      }
+
+      function setTab(name, silentHash) {
+        activeTab = name === 'dream' ? 'dream' : 'items';
+        tabBtns.forEach(function (btn) {
+          var on = btn.getAttribute('data-tab') === activeTab;
+          btn.classList.toggle('active', on);
+          btn.setAttribute('aria-selected', on ? 'true' : 'false');
+        });
+        panelItems.hidden = activeTab !== 'items';
+        panelDream.hidden = activeTab !== 'dream';
+        if (activeTab === 'items') render();
+        if (!silentHash) {
+          try {
+            if (activeTab === 'dream') {
+              if (!isDreamHash(location.hash)) {
+                history.replaceState(null, '', location.pathname + location.search + '#dream');
+              }
+            } else if (isDreamHash(location.hash)) {
+              history.replaceState(null, '', location.pathname + location.search);
+            }
+          } catch (error) {}
+        }
+      }
+
+      function selectTab(name) {
+        var before = activeTab;
+        setTab(name);
+        if (before === activeTab) return;
+        var tabsH = tabsBar ? tabsBar.offsetHeight : 0;
+        var panelTop = (activeTab === 'dream' ? panelDream : panelItems).getBoundingClientRect().top + window.pageYOffset;
+        if (window.pageYOffset > panelTop - tabsH) {
+          window.scrollTo({ top: Math.max(0, panelTop - tabsH - 8), behavior: 'smooth' });
+        }
+      }
+
+      function applyHash(smooth) {
+        var hash = location.hash || '';
+
+        if (isDreamHash(hash)) {
+          setTab('dream', true);
+          var key = hash.replace(/^#/, '').toLowerCase();
+          var card = null;
+          if (key === 'dream') {
+            card = episodesWrap.querySelector('.ep-card');
+          } else {
+            var found = document.getElementById(key);
+            if (found && found.classList.contains('ep-card')) card = found;
+          }
+          if (card) {
+            toggleEpisode(card, true);
+            window.requestAnimationFrame(function () {
+              window.requestAnimationFrame(function () { scrollToTarget(card, smooth); });
+            });
+          }
+          return;
+        }
+
+        // 숫자 해시(#32, #28 등): 기존처럼 단품 탭을 유지하고 해당 번호 상품으로 이동
+        var numMatch = hash.match(/^#(\d+)$/);
+        if (numMatch) {
+          setTab('items', true);
+          var num = Number(numMatch[1]);
+          var hit = null;
+          cards.forEach(function (item) { if (item._num === num) hit = item; });
+          if (hit) {
+            if (hit.hidden) resetAll();
+            window.requestAnimationFrame(function () {
+              window.requestAnimationFrame(function () { scrollToTarget(hit, smooth); });
+            });
+          }
+        }
+      }
+
+      tabBtns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          selectTab(btn.getAttribute('data-tab'));
+        });
+      });
+
+      renderEpisodes();
+      syncTabsHeight();
+      applyHash(false);
+      window.addEventListener('resize', syncTabsHeight);
+      window.addEventListener('hashchange', function () { applyHash(true); });
     })();
   </script>
 </body>
