@@ -493,6 +493,17 @@
       background: var(--surface-soft);
     }
 
+    .ep-cover {
+      flex: 0 0 auto;
+      width: 60px;
+      height: 60px;
+      border-radius: 12px;
+      object-fit: cover;
+      object-position: center 60%;
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+    }
+
     .ep-head-main {
       display: flex;
       flex-direction: column;
@@ -1542,6 +1553,27 @@
       //   · 배송비가 따로 붙는 상품은 badge에 배송 조건을 반드시 적습니다.
       var DREAM_EPISODES = [
         {
+          id: 'ep2',
+          episode: 'EP.2',
+          badge: '꿈꾸는 집 EP.2',
+          title: '차분한 아들방 (가구·인테리어 10종)',
+          cover: 'son-room-ep2-calm.jpg',
+          note: "※ 영상 속 실제 제품이 아닌 '비슷한 제품'으로 정리했습니다. 네이버 링크 상품은 실제 옵션·배송비를 확인하지 않았으니 판매 페이지에서 확인하세요. 5번 러그는 제휴 단축링크가 접속 불가여서 오늘의집 링크로 연결했습니다.",
+          items: [
+            { name: '유리도어 옷장', store: '네이버', price: '259,000원', badge: '실제 옵션·배송비는 판매 페이지 확인', url: 'https://naver.me/xy7Y7WyE' },
+            { name: '수납+책상 일체형 (붙박이 책상세트)', store: '네이버', price: '81,280원', badge: '실제 옵션·배송비는 판매 페이지 확인', url: 'https://naver.me/GAruYh5m' },
+            { name: '웰퍼니쳐 블록버스터 패브릭 침대프레임 SS (일반헤드·아이보리)', store: '오늘의집', price: '219,000원', badge: '일반헤드 SS · 무료배송 · 제주/도서산간 불가 · 139,000원은 무헤드 옵션', url: 'https://ozip.me/52p1MNx?af' },
+            { name: '모노그루브 티모 체어 패브릭 1+1 (2개 세트)', store: '오늘의집', price: '109,000원', badge: '1+1 2개 세트(개당 54,500원) · 무료배송 · 제주/도서산간 불가 · 베이지·브라운만 재고', url: 'https://ozip.me/5TzwEfb?af' },
+            { name: '드파인 하이랜드 루프 사이잘룩 우븐 러그', store: '오늘의집', price: '79,000원~', badge: '100×140 79,000원 · 160×230 159,000원 · 무료배송(제주·도서산간 +10,000원)', url: 'https://ozip.me/24fuyXe?af' },
+            { name: '나무뜰 윈디 원목 협탁 (투서랍 높은형)', store: '오늘의집', price: '34,900원', badge: '투서랍 높은 원목 · 배송비 별도 · 제주/도서산간 불가', url: 'https://ozip.me/lMYYZbt?af' },
+            { name: '버섯 스탠드 조명 (무드등)', store: '네이버', price: '16,900원', badge: '실제 옵션·배송비는 판매 페이지 확인', url: 'https://naver.me/FCZD78DN' },
+            { name: '이케아 포르소 단스탠드 독서등 (블랙)', store: '오늘의집', price: '36,900원', badge: '블랙 옵션 · 배송비 개당 3,900원 선결제 · 전구 불포함 · 도서산간 불가', url: 'https://ozip.me/gGkzTUe?af' },
+            { name: '암막+쉬어 커튼 세트', store: '네이버', price: '49,900원', badge: '실제 옵션·배송비는 판매 페이지 확인', url: 'https://naver.me/FXnyqoKG' },
+            { name: '템바보드 벽패널 (붙이는 셀프시공)', store: '네이버', price: '42,000원', badge: '실제 옵션·배송비는 판매 페이지 확인', url: 'https://naver.me/5ECzVBVZ' }
+          ],
+          disclosure: '일부 링크는 네이버 쇼핑커넥트·오늘의집 큐레이터 활동으로 일정액의 수수료를 제공받습니다. 가격·옵션·재고·배송비는 판매처 사정에 따라 달라질 수 있습니다.'
+        },
+        {
           id: 'ep1',
           episode: 'EP.1',
           badge: '꿈꾸는 집 EP.1',
@@ -1595,6 +1627,14 @@
           head.type = 'button';
           head.setAttribute('aria-expanded', 'false');
           head.setAttribute('aria-controls', ep.id + '-body');
+
+          if (ep.cover) {
+            var cover = el('img', 'ep-cover');
+            cover.src = ep.cover;
+            cover.alt = ep.episode + ' ' + ep.title + ' 대표 이미지';
+            cover.loading = 'lazy';
+            head.appendChild(cover);
+          }
 
           var headMain = el('span', 'ep-head-main');
           headMain.appendChild(el('span', 'ep-kicker', ep.badge));
@@ -1672,7 +1712,13 @@
           }
 
           head.addEventListener('click', function () {
-            toggleEpisode(card, !card.classList.contains('open'));
+            var willOpen = !card.classList.contains('open');
+            toggleEpisode(card, willOpen);
+            if (willOpen) {
+              try {
+                history.replaceState(null, '', location.pathname + location.search + '#' + ep.id);
+              } catch (error) {}
+            }
           });
 
           card.appendChild(head);
