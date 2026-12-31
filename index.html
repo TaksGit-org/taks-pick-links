@@ -1457,7 +1457,7 @@
     <!-- 꿈꾸는 집: EP.2 ~ EP.50 추가는 index.html 하단 스크립트의 DREAM_EPISODES 배열에 객체 1개를 추가하면 자동 반영됩니다. -->
     <section class="panel" id="panelDream" role="tabpanel" aria-labelledby="tabDream" hidden>
       <div class="section-label">
-        <span>DREAM HOME</span>
+        <span>DREAM HOME &amp; COLLAB</span>
         <span id="episodeCountLabel" aria-live="polite">총 1편</span>
       </div>
       <div class="episodes" id="episodes"></div>
@@ -1606,6 +1606,39 @@
       //   · episode 번호가 큰 에피소드가 자동으로 맨 위에 정렬됩니다. (최신순)
       //   · 배송비가 따로 붙는 상품은 badge에 배송 조건을 반드시 적습니다.
       var DREAM_EPISODES = [
+        // ▼ 콜라보 묶음 카드(2026-12-31): 번호(EP.N) 대신 sort 값을 크게 주어 맨 위에 고정. 해시 딥링크는 #homeparty · #vanity.
+        // 콜라보 1 [홈파티] — 유튜브 https://youtube.com/shorts/nTNFGBqG-Qk · 틱톡 https://www.tiktok.com/@taks.pick/video/7725307023985806598 (2026-12-31 공개)
+        // 커버는 공식 커버(1080×1920)를 720×1280으로 축소 — 목록 썸네일은 정사각 크롭(center 60%)으로 보입니다.
+        {
+          id: 'homeparty',
+          sort: 900,
+          episode: '콜라보',
+          badge: '콜라보 · 신년 홈파티 3종',
+          title: '신년 홈파티 시작부터 뒷정리까지 — 2구 인덕션 · 자동 센서 휴지통 20L · 확장형 식기건조대',
+          cover: 'homeparty-collab-cover.jpg',
+          note: "※ 2026-12-31 KST 실측 기준. 2번·3번은 오늘의딜 상품으로 2026-12-31 23:59 마감(마감 후 가격·쿠폰·혜택 변동 가능). 1번 쿠팡 상품은 쿠팡 상세페이지 접속 제한(403)으로 실시간 가격·재고를 직접 확인하지 못해 가격대만 표기했고, 가격은 수시로 변동됩니다. 표시가는 최소 옵션 기준입니다. 일부 링크는 제휴 활동으로 일정액의 수수료를 제공받을 수 있습니다.",
+          items: [
+            { name: '삼성전자 더 플레이트 인덕션 2구 블랙 (NZ62DG300CFK, 일반형)', store: '쿠팡', price: '20만 원대', badge: '2구 · 3,300W · 화구 최대출력 2,000W×2 · 9단계 화력 · 다이얼+터치 · 쇼트 세라믹글라스 597×320×46mm · 5.6kg · 로켓배송 · 가격 수시 변동(쿠팡 실시간 가격 확인 불가)', url: 'https://link.coupang.com/a/jVcA12VkTQ' },
+            { name: '마리슈타이거 루미 자동 센서 휴지통 20L (밀크화이트·오트베이지·스톤그레이)', store: '오늘의집', price: '4만 원대', badge: '오늘의딜 · 2026-12-31 23:59 마감 · 20L · 비접촉 센서 · AA 알카라인 건전지 2개 · 28×20.5×61cm · 무료배송 · 1/5(화) 이내 도착 예정 · 평점 4.8 리뷰 9,882', url: 'https://ozip.me/FWXZxQa?af' },
+            { name: '스텐팩토리 분리설치 확장형 올스텐 304 루벨로 식기건조대 2단 + 멀티바스켓', store: '오늘의집', price: '9만 원대', badge: '오늘의딜 · 2026-12-31 23:59 마감 · 오늘의집 단독 · 올스텐 304(무연마제) · 확장형 2단+멀티바스켓 · 최대 28,100원 쿠폰 · 무료배송(선택 옵션에 따라 변동) · 도서산간 배송 불가 · 평점 4.9 리뷰 547', url: 'https://ozip.me/hyisGgs?af' }
+          ],
+          disclosure: '※ 쿠팡 파트너스·오늘의집 큐레이터 활동의 일환으로 일정액의 수수료를 제공받습니다.'
+        },
+        // 콜라보 2 [확장화장대] — 영상 v3는 2026-12-31 한과장 제작 중(ETA 13:20~13:40), 커버는 임시 플레이스홀더(v3 완성 시 교체)
+        {
+          id: 'vanity',
+          sort: 890,
+          episode: '콜라보',
+          badge: '콜라보 · 확장화장대',
+          title: '좁은 방 1평 대변신 — 확장형 수납 데스크 화장대 + 5단 이동식 트롤리',
+          cover: 'vanity-collab-cover.jpg',
+          note: "※ 영상 v3는 2026-12-31 제작 중이라 커버는 임시본입니다. 2026-12-31 KST 실측 기준이며, 1번 올쏘퍼니처는 옵션(3단 600 vs 6단 1200)에 따라 가격 차이가 크고 배송비 30,000원 착불·제주/도서산간 배송 불가·약 20일 소요(1/20(수) 이내 도착 예정)를 꼭 확인하세요. 2번 쿠팡 상품은 쿠팡 상세페이지 접속 제한(403)으로 실시간 가격·재고를 직접 확인하지 못해 가격대만 표기했습니다. 일부 링크는 제휴 활동으로 일정액의 수수료를 제공받을 수 있습니다.",
+          items: [
+            { name: '올쏘퍼니처 크리미 확장형 수납 데스크 화장대 (600 3단 / 1200 6단 · 화이트·월넛)', store: '오늘의집', price: '9만 원대~', badge: '옵션 함정: 3단 기본형(600) 99,000원(쿠폰가 95,000원) vs 6단 확장형(1200·3단서랍 2P+ㄱ자상판) 179,000원 · 배송비 1개당 30,000원 착불(업체직접배송·지역별 차등) · 1/20(수) 이내 도착 예정 · 제주/도서산간 배송 불가 · 반품/교환 100,000원 · E1 등급 · 평점 4.5 리뷰 30', url: 'https://ozip.me/9UtNaHf?af' },
+            { name: '하루꿈 대용량 이동식 트롤리 서랍장 5단 (블루)', store: '쿠팡', price: '8~9만 원대', badge: '5단 서랍 · 이동식 · 블루 · 로켓배송 · 리뷰 380건(12/30 기준) · 상세 치수·재고 미확인(쿠팡 페이지 접속 제한) · 가격 수시 변동', url: 'https://link.coupang.com/a/jVcCZzpXgq' }
+          ],
+          disclosure: '※ 쿠팡 파트너스·오늘의집 큐레이터 활동의 일환으로 일정액의 수수료를 제공받습니다.'
+        },
         // EP.6 커버는 영상 완성샷 프레임 임시본(son-room-ep6-cover.jpg) — 뮤즈 확정 커버 수신 시 교체
         {
           id: 'ep6',
@@ -1758,6 +1791,7 @@
       }
 
       function episodeNumber(ep) {
+        if (typeof ep.sort === 'number') return ep.sort;
         var match = String(ep.id || '').match(/(\d+)/);
         return match ? Number(match[1]) : 0;
       }
@@ -1908,7 +1942,7 @@
       }
 
       function isDreamHash(hash) {
-        return /^#(dream|ep)/i.test(hash || '');
+        return /^#(dream|ep|homeparty|vanity)/i.test(hash || '');
       }
 
       function setTab(name, silentHash) {
