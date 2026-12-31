@@ -648,9 +648,10 @@
 
     .ep-item {
       display: flex;
-      flex-direction: column;
-      gap: 5px;
-      padding: 12px 13px;
+      flex-direction: row;
+      align-items: flex-start;
+      gap: 11px;
+      padding: 11px 12px;
       border: 1px solid transparent;
       border-radius: 13px;
       background: var(--surface-soft);
@@ -661,6 +662,58 @@
 
     .ep-item:active {
       border-color: var(--accent);
+    }
+
+    /* 상품 썸네일 (세트 템 · 꿈꾸는 집 확장 행 왼쪽 56×56) */
+    .ep-item-thumb {
+      flex: 0 0 auto;
+      width: 56px;
+      height: 56px;
+      border-radius: 10px;
+      object-fit: cover;
+      display: block;
+      background: var(--surface);
+      border: 1px solid var(--border);
+    }
+
+    .ep-item-thumb.ph {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 16px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      line-height: 1;
+      color: var(--muted);
+      background: var(--surface);
+      border-style: dashed;
+      border-color: rgba(27, 25, 23, 0.22);
+    }
+
+    .ep-item-thumb.ph[data-store="쿠팡"] {
+      color: #b4441a;
+      background: rgba(194, 65, 12, 0.09);
+      border-color: rgba(194, 65, 12, 0.3);
+    }
+
+    .ep-item-thumb.ph[data-store="오늘의집"] {
+      color: #0f766e;
+      background: rgba(15, 118, 110, 0.09);
+      border-color: rgba(15, 118, 110, 0.3);
+    }
+
+    .ep-item-thumb.ph[data-store="네이버"] {
+      color: #15803d;
+      background: rgba(21, 128, 61, 0.09);
+      border-color: rgba(21, 128, 61, 0.3);
+    }
+
+    .ep-item-main {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      flex: 1;
+      min-width: 0;
     }
 
     .ep-item-top {
@@ -890,6 +943,15 @@
       .latest-kicker {
         display: none;
       }
+
+      .ep-item {
+        gap: 9px;
+      }
+
+      .ep-item-thumb {
+        width: 48px;
+        height: 48px;
+      }
     }
 
     @media (prefers-color-scheme: dark) {
@@ -908,6 +970,28 @@
 
       .main-tab.active {
         box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+      }
+
+      .ep-item-thumb.ph {
+        border-color: rgba(243, 239, 233, 0.22);
+      }
+
+      .ep-item-thumb.ph[data-store="쿠팡"] {
+        color: #f0a27c;
+        background: rgba(240, 162, 124, 0.1);
+        border-color: rgba(240, 162, 124, 0.32);
+      }
+
+      .ep-item-thumb.ph[data-store="오늘의집"] {
+        color: #5fc9bd;
+        background: rgba(95, 201, 189, 0.1);
+        border-color: rgba(95, 201, 189, 0.32);
+      }
+
+      .ep-item-thumb.ph[data-store="네이버"] {
+        color: #6fce8f;
+        background: rgba(111, 206, 143, 0.1);
+        border-color: rgba(111, 206, 143, 0.32);
       }
     }
   </style>
@@ -1799,9 +1883,9 @@
           cover: 'homeparty-collab-cover.jpg',
           note: "※ 2026-12-31 KST 실측 기준. 2번·3번은 오늘의딜 상품으로 2026-12-31 23:59 마감(마감 후 가격·쿠폰·혜택 변동 가능). 1번 쿠팡 상품은 쿠팡 상세페이지 접속 제한(403)으로 실시간 가격·재고를 직접 확인하지 못해 가격대만 표기했고, 가격은 수시로 변동됩니다. 표시가는 최소 옵션 기준입니다. 일부 링크는 제휴 활동으로 일정액의 수수료를 제공받을 수 있습니다.",
           items: [
-            { name: '삼성전자 더 플레이트 인덕션 2구 블랙 (NZ62DG300CFK, 일반형)', store: '쿠팡', price: '20만 원대', badge: '2구 · 3,300W · 화구 최대출력 2,000W×2 · 9단계 화력 · 다이얼+터치 · 쇼트 세라믹글라스 597×320×46mm · 5.6kg · 로켓배송 · 가격 수시 변동(쿠팡 실시간 가격 확인 불가)', url: 'https://link.coupang.com/a/jVcA12VkTQ' },
-            { name: '마리슈타이거 루미 자동 센서 휴지통 20L (밀크화이트·오트베이지·스톤그레이)', store: '오늘의집', price: '4만 원대', badge: '오늘의딜 · 2026-12-31 23:59 마감 · 20L · 비접촉 센서 · AA 알카라인 건전지 2개 · 28×20.5×61cm · 무료배송 · 1/5(화) 이내 도착 예정 · 평점 4.8 리뷰 9,882', url: 'https://ozip.me/FWXZxQa?af' },
-            { name: '스텐팩토리 분리설치 확장형 올스텐 304 루벨로 식기건조대 2단 + 멀티바스켓', store: '오늘의집', price: '9만 원대', badge: '오늘의딜 · 2026-12-31 23:59 마감 · 오늘의집 단독 · 올스텐 304(무연마제) · 확장형 2단+멀티바스켓 · 최대 28,100원 쿠폰 · 무료배송(선택 옵션에 따라 변동) · 도서산간 배송 불가 · 평점 4.9 리뷰 547', url: 'https://ozip.me/hyisGgs?af' }
+            { name: '삼성전자 더 플레이트 인덕션 2구 블랙 (NZ62DG300CFK, 일반형)', store: '쿠팡', price: '20만 원대', badge: '2구 · 3,300W · 화구 최대출력 2,000W×2 · 9단계 화력 · 다이얼+터치 · 쇼트 세라믹글라스 597×320×46mm · 5.6kg · 로켓배송 · 가격 수시 변동(쿠팡 실시간 가격 확인 불가)', url: 'https://link.coupang.com/a/jVcA12VkTQ', thumb: 'thumbs/coupang-1477117860.jpg' },
+            { name: '마리슈타이거 루미 자동 센서 휴지통 20L (밀크화이트·오트베이지·스톤그레이)', store: '오늘의집', price: '4만 원대', badge: '오늘의딜 · 2026-12-31 23:59 마감 · 20L · 비접촉 센서 · AA 알카라인 건전지 2개 · 28×20.5×61cm · 무료배송 · 1/5(화) 이내 도착 예정 · 평점 4.8 리뷰 9,882', url: 'https://ozip.me/FWXZxQa?af', thumb: 'thumbs/ohou-1732931.jpg' },
+            { name: '스텐팩토리 분리설치 확장형 올스텐 304 루벨로 식기건조대 2단 + 멀티바스켓', store: '오늘의집', price: '9만 원대', badge: '오늘의딜 · 2026-12-31 23:59 마감 · 오늘의집 단독 · 올스텐 304(무연마제) · 확장형 2단+멀티바스켓 · 최대 28,100원 쿠폰 · 무료배송(선택 옵션에 따라 변동) · 도서산간 배송 불가 · 평점 4.9 리뷰 547', url: 'https://ozip.me/hyisGgs?af', thumb: 'thumbs/ohou-1654529.jpg' }
           ],
           disclosure: '※ 쿠팡 파트너스·오늘의집 큐레이터 활동의 일환으로 일정액의 수수료를 제공받습니다.'
         },
@@ -1816,7 +1900,7 @@
           cover: 'vanity-collab-cover.jpg',
           note: "※ 영상 v3는 2026-12-31 제작 중이라 커버는 임시본입니다. 2026-12-31 KST 실측 기준이며, 1번 올쏘퍼니처는 옵션(3단 600 vs 6단 1200)에 따라 가격 차이가 크고 배송비 30,000원 착불·제주/도서산간 배송 불가·약 20일 소요(1/20(수) 이내 도착 예정)를 꼭 확인하세요. 2번 쿠팡 상품은 쿠팡 상세페이지 접속 제한(403)으로 실시간 가격·재고를 직접 확인하지 못해 가격대만 표기했습니다. 일부 링크는 제휴 활동으로 일정액의 수수료를 제공받을 수 있습니다.",
           items: [
-            { name: '올쏘퍼니처 크리미 확장형 수납 데스크 화장대 (600 3단 / 1200 6단 · 화이트·월넛)', store: '오늘의집', price: '9만 원대~', badge: '옵션 함정: 3단 기본형(600) 99,000원(쿠폰가 95,000원) vs 6단 확장형(1200·3단서랍 2P+ㄱ자상판) 179,000원 · 배송비 1개당 30,000원 착불(업체직접배송·지역별 차등) · 1/20(수) 이내 도착 예정 · 제주/도서산간 배송 불가 · 반품/교환 100,000원 · E1 등급 · 평점 4.5 리뷰 30', url: 'https://ozip.me/9UtNaHf?af' },
+            { name: '올쏘퍼니처 크리미 확장형 수납 데스크 화장대 (600 3단 / 1200 6단 · 화이트·월넛)', store: '오늘의집', price: '9만 원대~', badge: '옵션 함정: 3단 기본형(600) 99,000원(쿠폰가 95,000원) vs 6단 확장형(1200·3단서랍 2P+ㄱ자상판) 179,000원 · 배송비 1개당 30,000원 착불(업체직접배송·지역별 차등) · 1/20(수) 이내 도착 예정 · 제주/도서산간 배송 불가 · 반품/교환 100,000원 · E1 등급 · 평점 4.5 리뷰 30', url: 'https://ozip.me/9UtNaHf?af', thumb: 'thumbs/ohou-4122261.jpg' },
             { name: '하루꿈 대용량 이동식 트롤리 서랍장 5단 (블루)', store: '쿠팡', price: '8~9만 원대', badge: '5단 서랍 · 이동식 · 블루 · 로켓배송 · 리뷰 380건(12/30 기준) · 상세 치수·재고 미확인(쿠팡 페이지 접속 제한) · 가격 수시 변동', url: 'https://link.coupang.com/a/jVcCZzpXgq' }
           ],
           disclosure: '※ 쿠팡 파트너스·오늘의집 큐레이터 활동의 일환으로 일정액의 수수료를 제공받습니다.'
@@ -1837,18 +1921,18 @@
           cover: 'son-room-ep6-cover.jpg',
           note: "※ 영상 속 실제 제품이 아닌 '비슷한 제품'으로 정리했습니다. 2026-12-31 오늘의집 실측 기준으로, 표시가는 최소 옵션 기준입니다. 옵션·배송비·재고는 판매 페이지에서 확인하세요. 쿠팡 파트너스는 사이트 접속 차단 및 상품 URL 미확보로 제외했습니다. 5번 모니터·데스크 조명은 2건으로 나눴고, 7번 LED 간접조명은 EP.5와 같은 상품입니다.",
           items: [
-            { name: '미아트 라벨라F 유너아 800 옷장 도어 상부장 세트 (크림화이트)', store: '오늘의집', price: '245,900원', badge: '800mm 1세트 단위(도어+상부장 세트, 옷장 본체 아님) · 상부장 W800×D330×H600 · 무료배송(지역별 차등)·제주/도서산간 불가 · 반품 5만원 · 리뷰 0', url: 'https://ozip.me/98BGKXj?af' },
-            { name: '벨리카가구 블록 서랍침대 빅수납 오픈형 침대 프레임 SS (화이트·내추럴·그레이)', store: '오늘의집', price: '433,900원', badge: '프레임만(매트리스 별도) · 서랍+오픈 수납 · 배송비 60,000원 착불·제주/도서산간 불가 · 1/21 예정 · 리뷰 0', url: 'https://ozip.me/GBTm6pI?af' },
-            { name: '로쏘 바일라 LPM 책상 1200 (원목 상판·철제 프레임)', store: '오늘의집', price: '104,900원', badge: '오크·화이트·그레이 × 블랙/화이트프레임 2단 옵션 · 배송비 30,000원 착불·제주/도서산간 불가 · 반품 10만원 · 리뷰 0', url: 'https://ozip.me/nwc6Duj?af' },
-            { name: '핀란디아 데이브 사무용 메쉬 학생의자 (화이트 프레임)', store: '오늘의집', price: '85,900원', badge: '화이트 프레임(등받이 화이트/그레이)+패브릭 그레이·뉴트럴 베이지 · 배송비 개당 10,000원 선결제·제주 15,000원 · 리뷰 10,228', url: 'https://ozip.me/FhjDCDz?af' },
-            { name: 'MSI 27인치 MP273QW E14 게이밍 WQHD 144Hz 화이트모니터', store: '오늘의집', price: '219,000원', badge: '단일옵션 · QHD IPS 144Hz·스피커·틸트·베사 100×100 · 무료배송(제주/도서산간 6,000원)·오늘 출발 · 리뷰 0', url: 'https://ozip.me/Vsgawy8?af' },
-            { name: '이케아 테르티알 단스탠드 집게형 LED 스탠드 독서등 (4colors)', store: '오늘의집', price: '26,700원', badge: '전구 미포함(E14 전구 별도) · 클램프 최대 60mm·갓 17cm·최대 13W · 배송비 5,000원 선결제·제주 8,000원 · 리뷰 868', url: 'https://ozip.me/rCOQ4WQ?af' },
-            { name: '모두의러그 사계절 헤링본 사이잘룩 원형 러그 4size 4color (그레이)', store: '오늘의집', price: '17,900원~', badge: '17,900원은 100×100cm 최소 기준 · 150/170/200 원형 · 그레이·차콜·베이지·블루 · 폴리에스터 100%(천연 사이잘 아님) · 무료배송(제주 2,000원) · 리뷰 475', url: 'https://ozip.me/g9Qksnt?af' },
-            { name: '데이홈 LED 무드등 붙이는 간접조명 줄조명 5종 (EP.5와 동일)', store: '오늘의집', price: '14,700원~', badge: '옵션별 어댑터 포함 여부 다름(구매 전 확인) · 배송비 2,900원 · 최대 6m · 리뷰 4,737', url: 'https://ozip.me/lX2DHam?af' },
-            { name: '브랜디홈 삼나무 원목 오픈형 장식장 진열장 피규어장 700', store: '오늘의집', price: '329,000원', badge: '삼나무 원목 오픈형 독립형 장식장(벽붙이 아님) · 배송비 22,000원 착불·제주 배송 불가 · 리뷰 0 · 500/600은 별도 상품', url: 'https://ozip.me/zos0Cqw?af' },
-            { name: '데코지오 베스트 린넨 암막커튼 2장세트 4colors (다크그레이·라이트그레이)', store: '오늘의집', price: '47,700원', badge: '쿠폰가 45,315원 · 다크그레이·라이트그레이·미드나잇블루·민트블루 · 커튼 2장+후사고리+커튼끈(커튼봉 별도) · 무료배송(제주 4,000원)·설치비 별도 · 리뷰 22', url: 'https://ozip.me/bcbmMXw?af' },
-            { name: '까사엘 60수 고밀도 미스티 차렵이불세트 블루그레이 (싱글/퀸)', store: '오늘의집', price: '169,600원~', badge: '169,600원은 싱글 기본셋(이불+베개커버1) 기준 · 풀셋은 패드 추가 · 퀸은 별도 가격 · 면 포플린 100% · 무료배송(제주 4,000원)·1/8 예정 · 리뷰 0', url: 'https://ozip.me/VvnC3Ty?af' },
-            { name: '라이피스트 1+1 바퀴달린 트레인 언더베드 낮은형 리빙박스', store: '오늘의집', price: '27,800원', badge: '쿠폰가 23,630원 · 1+1(2개) 세트·라이트그레이/아이보리 · 낮은형(높은형은 별도 상품) · 3단 오픈형 약 40L · 무료배송(제주 5,000원)·오늘 출발 · 리뷰 5,567', url: 'https://ozip.me/sfOvwkR?af' }
+            { name: '미아트 라벨라F 유너아 800 옷장 도어 상부장 세트 (크림화이트)', store: '오늘의집', price: '245,900원', badge: '800mm 1세트 단위(도어+상부장 세트, 옷장 본체 아님) · 상부장 W800×D330×H600 · 무료배송(지역별 차등)·제주/도서산간 불가 · 반품 5만원 · 리뷰 0', url: 'https://ozip.me/98BGKXj?af', thumb: 'thumbs/ohou-4068955.jpg' },
+            { name: '벨리카가구 블록 서랍침대 빅수납 오픈형 침대 프레임 SS (화이트·내추럴·그레이)', store: '오늘의집', price: '433,900원', badge: '프레임만(매트리스 별도) · 서랍+오픈 수납 · 배송비 60,000원 착불·제주/도서산간 불가 · 1/21 예정 · 리뷰 0', url: 'https://ozip.me/GBTm6pI?af', thumb: 'thumbs/ohou-4200970.jpg' },
+            { name: '로쏘 바일라 LPM 책상 1200 (원목 상판·철제 프레임)', store: '오늘의집', price: '104,900원', badge: '오크·화이트·그레이 × 블랙/화이트프레임 2단 옵션 · 배송비 30,000원 착불·제주/도서산간 불가 · 반품 10만원 · 리뷰 0', url: 'https://ozip.me/nwc6Duj?af', thumb: 'thumbs/ohou-2751470.jpg' },
+            { name: '핀란디아 데이브 사무용 메쉬 학생의자 (화이트 프레임)', store: '오늘의집', price: '85,900원', badge: '화이트 프레임(등받이 화이트/그레이)+패브릭 그레이·뉴트럴 베이지 · 배송비 개당 10,000원 선결제·제주 15,000원 · 리뷰 10,228', url: 'https://ozip.me/FhjDCDz?af', thumb: 'thumbs/ohou-41033.jpg' },
+            { name: 'MSI 27인치 MP273QW E14 게이밍 WQHD 144Hz 화이트모니터', store: '오늘의집', price: '219,000원', badge: '단일옵션 · QHD IPS 144Hz·스피커·틸트·베사 100×100 · 무료배송(제주/도서산간 6,000원)·오늘 출발 · 리뷰 0', url: 'https://ozip.me/Vsgawy8?af', thumb: 'thumbs/ohou-3936521.jpg' },
+            { name: '이케아 테르티알 단스탠드 집게형 LED 스탠드 독서등 (4colors)', store: '오늘의집', price: '26,700원', badge: '전구 미포함(E14 전구 별도) · 클램프 최대 60mm·갓 17cm·최대 13W · 배송비 5,000원 선결제·제주 8,000원 · 리뷰 868', url: 'https://ozip.me/rCOQ4WQ?af', thumb: 'thumbs/ohou-1773942.jpg' },
+            { name: '모두의러그 사계절 헤링본 사이잘룩 원형 러그 4size 4color (그레이)', store: '오늘의집', price: '17,900원~', badge: '17,900원은 100×100cm 최소 기준 · 150/170/200 원형 · 그레이·차콜·베이지·블루 · 폴리에스터 100%(천연 사이잘 아님) · 무료배송(제주 2,000원) · 리뷰 475', url: 'https://ozip.me/g9Qksnt?af', thumb: 'thumbs/ohou-682147.jpg' },
+            { name: '데이홈 LED 무드등 붙이는 간접조명 줄조명 5종 (EP.5와 동일)', store: '오늘의집', price: '14,700원~', badge: '옵션별 어댑터 포함 여부 다름(구매 전 확인) · 배송비 2,900원 · 최대 6m · 리뷰 4,737', url: 'https://ozip.me/lX2DHam?af', thumb: 'thumbs/ohou-322597.jpg' },
+            { name: '브랜디홈 삼나무 원목 오픈형 장식장 진열장 피규어장 700', store: '오늘의집', price: '329,000원', badge: '삼나무 원목 오픈형 독립형 장식장(벽붙이 아님) · 배송비 22,000원 착불·제주 배송 불가 · 리뷰 0 · 500/600은 별도 상품', url: 'https://ozip.me/zos0Cqw?af', thumb: 'thumbs/ohou-2724071.jpg' },
+            { name: '데코지오 베스트 린넨 암막커튼 2장세트 4colors (다크그레이·라이트그레이)', store: '오늘의집', price: '47,700원', badge: '쿠폰가 45,315원 · 다크그레이·라이트그레이·미드나잇블루·민트블루 · 커튼 2장+후사고리+커튼끈(커튼봉 별도) · 무료배송(제주 4,000원)·설치비 별도 · 리뷰 22', url: 'https://ozip.me/bcbmMXw?af', thumb: 'thumbs/ohou-267986.jpg' },
+            { name: '까사엘 60수 고밀도 미스티 차렵이불세트 블루그레이 (싱글/퀸)', store: '오늘의집', price: '169,600원~', badge: '169,600원은 싱글 기본셋(이불+베개커버1) 기준 · 풀셋은 패드 추가 · 퀸은 별도 가격 · 면 포플린 100% · 무료배송(제주 4,000원)·1/8 예정 · 리뷰 0', url: 'https://ozip.me/VvnC3Ty?af', thumb: 'thumbs/ohou-2560464.jpg' },
+            { name: '라이피스트 1+1 바퀴달린 트레인 언더베드 낮은형 리빙박스', store: '오늘의집', price: '27,800원', badge: '쿠폰가 23,630원 · 1+1(2개) 세트·라이트그레이/아이보리 · 낮은형(높은형은 별도 상품) · 3단 오픈형 약 40L · 무료배송(제주 5,000원)·오늘 출발 · 리뷰 5,567', url: 'https://ozip.me/sfOvwkR?af', thumb: 'thumbs/ohou-340904.jpg' }
           ],
           disclosure: '일부 링크는 오늘의집 큐레이터 활동으로 일정액의 수수료를 제공받습니다. 가격·옵션·재고·배송비는 판매처 사정에 따라 달라질 수 있습니다.'
         },
@@ -1861,18 +1945,18 @@
           cover: 'daughter-room-ep5-cover.jpg',
           note: "※ 영상 속 실제 제품이 아닌 '비슷한 제품'으로 정리했습니다. 2026-12-31 오늘의집 실측 기준으로, 표시가는 최소 옵션 기준입니다. 옵션·배송비·재고는 판매 페이지에서 확인하세요. 쿠팡 파트너스는 사이트 접속 차단 및 상품 URL 미확보로 제외했습니다. 8번 협탁·스탠드와 11번 실링팬은 EP.4와 같은 상품입니다.",
           items: [
-            { name: '코틸레돈 초간편 셀프시공 붙이는 템바보드 490×2440mm', store: '오늘의집', price: '24,000원~', badge: '1장(49cm폭×2.4m) 단위 — 벽 전체는 여러 장 필요 · 모양·색상 옵션(오크·크림화이트 등) · 배송비 개당 8,000원 선결제 · 재단요청 메모 · 리뷰 1,985', url: 'https://ozip.me/nK96d57?af' },
-            { name: '데이홈 LED 무드등 붙이는 간접조명 줄조명 5종', store: '오늘의집', price: '14,700원~', badge: '옵션별 어댑터 포함 여부 다름(구매 전 확인) · 배송비 2,900원 · 최대 6m · 리뷰 4,737', url: 'https://ozip.me/lX2DHam?af' },
-            { name: '미아트 라벨라F 유너아 오픈 옷장 도어 상부장 세트 600 (크림화이트)', store: '오늘의집', price: '208,900원', badge: '600mm 1개 단위(옷장 본체 아님) · 무료배송·제주/도서산간 불가 · 반품 5만원 · 리뷰 0', url: 'https://ozip.me/e6EVcX1?af' },
-            { name: '가구앤하우스 뮤즈 800 템바보드 LED 조명 거울 수납 화장대', store: '오늘의집', price: '199,000원', badge: '타원형/사각형 LED 거울(원형 옵션은 품절·1월 말 재입고) · 스툴 별도·품절(1월 초 입고) · 배송비 30,000원 착불 · 반품 9만원', url: 'https://ozip.me/yNW5v9W?af' },
-            { name: '에덴느 에스더 호텔침대 프레임 호텔식 패브릭 헤드보드 (SS~)', store: '오늘의집', price: '890,000원~', badge: '쿠폰가 810,000원 · 크림아이보리·베이지 등 8색 · 프레임만(매트리스 별도) · 무료배송·제주/도서산간 불가 · 1/28 예정', url: 'https://ozip.me/kTqiZKM?af' },
-            { name: '폴랑 물방울 빈백 소파 1인용 (베이지 외 5색)', store: '오늘의집', price: '96,000원', badge: '쿠폰가 93,120원 · 무료배송 · 100×80×80cm · EPS 충전재 · 발받침 별도 · 반품 13,000원 · 리뷰 12', url: 'https://ozip.me/cjuVQrB?af' },
-            { name: '한일카페트 터치미 원형 소프트 워셔블 샤기 러그 (아이보리)', store: '오늘의집', price: '21,900원~', badge: '21,900원은 100×100cm 최소 기준 · 150/170/200×200 원형 4size · 아이보리 등 5색 · 무료배송(제주 3,000원) · 리뷰 19,856', url: 'https://ozip.me/R9q9lJm?af' },
-            { name: '올쏘퍼니처 아이비 1단 원목 침대 협탁 (EP.4와 동일)', store: '오늘의집', price: '49,900원', badge: '내추럴·브라운 · 배송비 개당 11,000원 선결제 · 반품 3만원 · 리뷰 300', url: 'https://ozip.me/22gCnzt?af' },
-            { name: '삼성인테리어조명 주디 단스탠드 패브릭 주름갓 (EP.4와 동일)', store: '오늘의집', price: '37,400원', badge: 'LED 전구 사은품 포함 · 배송비 3,500원(5만원 이상 무료) · 골드/크롬 · 리뷰 16', url: 'https://ozip.me/PtCzNlq?af' },
-            { name: '까르데코 소프트린넨룩 암막+플뢰르쉬어 커튼 4장 (베이지·오트밀·그레이)', store: '오늘의집', price: '99,900원', badge: '쿠폰가 85,914원 · 암막 2장+쉬어 2장(180×233cm 고정) · 커튼봉·후사고리 별도 · 무료배송 · 리뷰 0', url: 'https://ozip.me/rZ38Ndn?af' },
-            { name: '메종드룸룸 연베이지 리넨 짧은날개 베딩세트 (리넨 100%)', store: '오늘의집', price: '187,200원~', badge: '최소 구성(싱글 기본세트) 기준 · 구성별 가격 상이 · 풀세트의 매트리스는 매트리스커버 · 무료배송(제주 5,000원) · 리뷰 0', url: 'https://ozip.me/k8b1Z78?af' },
-            { name: '스피아노 아론 IoT LED조명 리얼우드 실링팬 107/132cm (EP.4와 동일)', store: '오늘의집', price: '329,000원~', badge: 'LED 포함/미포함·107/132cm·내추럴/월넛 · 무료배송(제주 3,000원) · 설치비 별도(출장 3만+1대당 6만원) · 리뷰 360', url: 'https://ozip.me/OIb4Qw9?af' }
+            { name: '코틸레돈 초간편 셀프시공 붙이는 템바보드 490×2440mm', store: '오늘의집', price: '24,000원~', badge: '1장(49cm폭×2.4m) 단위 — 벽 전체는 여러 장 필요 · 모양·색상 옵션(오크·크림화이트 등) · 배송비 개당 8,000원 선결제 · 재단요청 메모 · 리뷰 1,985', url: 'https://ozip.me/nK96d57?af', thumb: 'thumbs/ohou-1051324.jpg' },
+            { name: '데이홈 LED 무드등 붙이는 간접조명 줄조명 5종', store: '오늘의집', price: '14,700원~', badge: '옵션별 어댑터 포함 여부 다름(구매 전 확인) · 배송비 2,900원 · 최대 6m · 리뷰 4,737', url: 'https://ozip.me/lX2DHam?af', thumb: 'thumbs/ohou-322597.jpg' },
+            { name: '미아트 라벨라F 유너아 오픈 옷장 도어 상부장 세트 600 (크림화이트)', store: '오늘의집', price: '208,900원', badge: '600mm 1개 단위(옷장 본체 아님) · 무료배송·제주/도서산간 불가 · 반품 5만원 · 리뷰 0', url: 'https://ozip.me/e6EVcX1?af', thumb: 'thumbs/ohou-4068954.jpg' },
+            { name: '가구앤하우스 뮤즈 800 템바보드 LED 조명 거울 수납 화장대', store: '오늘의집', price: '199,000원', badge: '타원형/사각형 LED 거울(원형 옵션은 품절·1월 말 재입고) · 스툴 별도·품절(1월 초 입고) · 배송비 30,000원 착불 · 반품 9만원', url: 'https://ozip.me/yNW5v9W?af', thumb: 'thumbs/ohou-4204738.jpg' },
+            { name: '에덴느 에스더 호텔침대 프레임 호텔식 패브릭 헤드보드 (SS~)', store: '오늘의집', price: '890,000원~', badge: '쿠폰가 810,000원 · 크림아이보리·베이지 등 8색 · 프레임만(매트리스 별도) · 무료배송·제주/도서산간 불가 · 1/28 예정', url: 'https://ozip.me/kTqiZKM?af', thumb: 'thumbs/ohou-1919521.jpg' },
+            { name: '폴랑 물방울 빈백 소파 1인용 (베이지 외 5색)', store: '오늘의집', price: '96,000원', badge: '쿠폰가 93,120원 · 무료배송 · 100×80×80cm · EPS 충전재 · 발받침 별도 · 반품 13,000원 · 리뷰 12', url: 'https://ozip.me/cjuVQrB?af', thumb: 'thumbs/ohou-3085554.jpg' },
+            { name: '한일카페트 터치미 원형 소프트 워셔블 샤기 러그 (아이보리)', store: '오늘의집', price: '21,900원~', badge: '21,900원은 100×100cm 최소 기준 · 150/170/200×200 원형 4size · 아이보리 등 5색 · 무료배송(제주 3,000원) · 리뷰 19,856', url: 'https://ozip.me/R9q9lJm?af', thumb: 'thumbs/ohou-310073.jpg' },
+            { name: '올쏘퍼니처 아이비 1단 원목 침대 협탁 (EP.4와 동일)', store: '오늘의집', price: '49,900원', badge: '내추럴·브라운 · 배송비 개당 11,000원 선결제 · 반품 3만원 · 리뷰 300', url: 'https://ozip.me/22gCnzt?af', thumb: 'thumbs/ohou-2348676.jpg' },
+            { name: '삼성인테리어조명 주디 단스탠드 패브릭 주름갓 (EP.4와 동일)', store: '오늘의집', price: '37,400원', badge: 'LED 전구 사은품 포함 · 배송비 3,500원(5만원 이상 무료) · 골드/크롬 · 리뷰 16', url: 'https://ozip.me/PtCzNlq?af', thumb: 'thumbs/ohou-1634649.jpg' },
+            { name: '까르데코 소프트린넨룩 암막+플뢰르쉬어 커튼 4장 (베이지·오트밀·그레이)', store: '오늘의집', price: '99,900원', badge: '쿠폰가 85,914원 · 암막 2장+쉬어 2장(180×233cm 고정) · 커튼봉·후사고리 별도 · 무료배송 · 리뷰 0', url: 'https://ozip.me/rZ38Ndn?af', thumb: 'thumbs/ohou-3117234.jpg' },
+            { name: '메종드룸룸 연베이지 리넨 짧은날개 베딩세트 (리넨 100%)', store: '오늘의집', price: '187,200원~', badge: '최소 구성(싱글 기본세트) 기준 · 구성별 가격 상이 · 풀세트의 매트리스는 매트리스커버 · 무료배송(제주 5,000원) · 리뷰 0', url: 'https://ozip.me/k8b1Z78?af', thumb: 'thumbs/ohou-16677.jpg' },
+            { name: '스피아노 아론 IoT LED조명 리얼우드 실링팬 107/132cm (EP.4와 동일)', store: '오늘의집', price: '329,000원~', badge: 'LED 포함/미포함·107/132cm·내추럴/월넛 · 무료배송(제주 3,000원) · 설치비 별도(출장 3만+1대당 6만원) · 리뷰 360', url: 'https://ozip.me/OIb4Qw9?af', thumb: 'thumbs/ohou-498372.jpg' }
           ],
           disclosure: '일부 링크는 오늘의집 큐레이터 활동으로 일정액의 수수료를 제공받습니다. 가격·옵션·재고·배송비는 판매처 사정에 따라 달라질 수 있습니다.'
         },
@@ -1885,19 +1969,19 @@
           cover: 'daughter-room-ep4-cover.jpg',
           note: "※ 영상 속 실제 제품이 아닌 '비슷한 제품'으로 정리했습니다. 2026-12-31 오늘의집 실측 기준으로, 표시가는 최소 옵션 기준입니다. 옵션·배송비·재고는 판매 페이지에서 확인하세요. 쿠팡 파트너스는 사이트 접속 차단 및 상품 URL 미확보로 제외했습니다.",
           items: [
-            { name: '스피아노 아론 IoT LED조명 리얼우드 실링팬 107/132cm BLDC', store: '오늘의집', price: '329,000원~', badge: 'LED 포함/미포함·107/132cm·내추럴/월넛 · 무료배송(제주 3,000원) · 설치비 별도(출장 3만+1대당 6만원) · 리뷰 360', url: 'https://ozip.me/OIb4Qw9?af' },
-            { name: '한샘몰pick 솔리에 클로 스톤화이트 슬라이딩 붙박이장 210~360cm', store: '오늘의집', price: '825,900원~', badge: '쿠폰가 726,792원 · 최소 길이(210cm) 기준, 길이별 가격 상이 · 무료배송·제주/도서산간 불가 · 방문실측 후 시공 · 반품 10만원', url: 'https://ozip.me/HDP4o12?af' },
-            { name: '엔아이 무료설치 갤러리 무드 유리도어 빌트인 붙박이장 조명형', store: '오늘의집', price: '285,000원~', badge: '브론즈·블랙·투명 유리·흑니켈 프레임 · 1칸 단위 판매(전체 구성은 여러 칸+서랍 추가상품) · 무료설치(서울·경기, 지방 별도) · 반품 20만원', url: 'https://ozip.me/L88b0D2?af' },
-            { name: '까사미아 뉴진저 유리 선반 수납장 세트 (2colors)', store: '오늘의집', price: '765,000원', badge: '쿠폰가 420,750원 · 선반장+유리 수납장+주방 수납장 3종 · 벽붙이 아님 · 무료배송·제주/도서산간 불가 · 리뷰 230', url: 'https://ozip.me/kv4Faz1?af' },
-            { name: '에넥스 아르테 호텔형 패브릭 침대 SS (낮은 헤드보드)', store: '오늘의집', price: '454,500원', badge: '베이지·라이트블루 · 프레임만(매트리스 별도) · 무료배송(지방 차등·제주/도서산간 불가) · 반품 20만원 · 리뷰 0', url: 'https://ozip.me/EMgE1NZ?af' },
-            { name: '올쏘퍼니처 베아 고무나무 원목 서랍형 책상 1200', store: '오늘의집', price: '109,000원', badge: '쿠폰가 106,000원 · 배송비 20,000원 착불 · 내추럴/다크브라운 · 1200×600×750 · 리뷰 374', url: 'https://ozip.me/a4Oesse?af' },
-            { name: '벤티스가구 로미 고무나무 원목 패브릭 암체어 (3컬러)', store: '오늘의집', price: '203,000원', badge: '크림베이지·트러플브라운·딥그레이 · 무료배송(수도권 외 추가) · W525×D630 · 반품 10만원 · 리뷰 0', url: 'https://ozip.me/9xnERgQ?af' },
-            { name: '미아트 보비쥬카페트 체드 인테리어 카페트 200×300 (베이지 외 5색)', store: '오늘의집', price: '161,900원', badge: '단모 카페트 · 무료배송(도서산간 불가) · 반품 2만원 · 리뷰 0', url: 'https://ozip.me/stspT6P?af' },
-            { name: '올쏘퍼니처 아이비 1단 원목 침대 협탁', store: '오늘의집', price: '49,900원', badge: '내추럴·브라운 · 배송비 개당 11,000원 선결제 · 반품 3만원 · 리뷰 300', url: 'https://ozip.me/22gCnzt?af' },
-            { name: '삼성인테리어조명 주디 단스탠드 패브릭 주름갓', store: '오늘의집', price: '37,400원', badge: 'LED 전구 사은품 포함 · 배송비 3,500원(5만원 이상 무료) · 골드/크롬 · 리뷰 16', url: 'https://ozip.me/PtCzNlq?af' },
-            { name: '까사엘 에블린A 속지커튼 베이지 (쉬어 커튼)', store: '오늘의집', price: '56,800원', badge: '주문제작(주름·사이즈 옵션 선택) · 무료배송(제주 3,000원) · 반품 4,000원 · 리뷰 0', url: 'https://ozip.me/yeoZVCq?af' },
-            { name: '이븐폴 자작나무 린넨 침구세트 S/Q/K (밝은베이지)', store: '오늘의집', price: '143,100원~', badge: '이불커버+베개커버 세트(이불솜 별도) · 린넨 45% 혼방 · 무료배송(제주 3,000원) · 리뷰 0', url: 'https://ozip.me/MCikBSn?af' },
-            { name: '까사미아 플리트 린넨 쿠션커버 핑크 50×50', store: '오늘의집', price: '35,000원', badge: '쿠폰가 29,750원 · 커버만(쿠션솜 별도) · 린넨 100% · 무료배송·제주/도서산간 불가', url: 'https://ozip.me/knhJzxE?af' }
+            { name: '스피아노 아론 IoT LED조명 리얼우드 실링팬 107/132cm BLDC', store: '오늘의집', price: '329,000원~', badge: 'LED 포함/미포함·107/132cm·내추럴/월넛 · 무료배송(제주 3,000원) · 설치비 별도(출장 3만+1대당 6만원) · 리뷰 360', url: 'https://ozip.me/OIb4Qw9?af', thumb: 'thumbs/ohou-498372.jpg' },
+            { name: '한샘몰pick 솔리에 클로 스톤화이트 슬라이딩 붙박이장 210~360cm', store: '오늘의집', price: '825,900원~', badge: '쿠폰가 726,792원 · 최소 길이(210cm) 기준, 길이별 가격 상이 · 무료배송·제주/도서산간 불가 · 방문실측 후 시공 · 반품 10만원', url: 'https://ozip.me/HDP4o12?af', thumb: 'thumbs/ohou-1190526.jpg' },
+            { name: '엔아이 무료설치 갤러리 무드 유리도어 빌트인 붙박이장 조명형', store: '오늘의집', price: '285,000원~', badge: '브론즈·블랙·투명 유리·흑니켈 프레임 · 1칸 단위 판매(전체 구성은 여러 칸+서랍 추가상품) · 무료설치(서울·경기, 지방 별도) · 반품 20만원', url: 'https://ozip.me/L88b0D2?af', thumb: 'thumbs/ohou-3964971.jpg' },
+            { name: '까사미아 뉴진저 유리 선반 수납장 세트 (2colors)', store: '오늘의집', price: '765,000원', badge: '쿠폰가 420,750원 · 선반장+유리 수납장+주방 수납장 3종 · 벽붙이 아님 · 무료배송·제주/도서산간 불가 · 리뷰 230', url: 'https://ozip.me/kv4Faz1?af', thumb: 'thumbs/ohou-1193658.jpg' },
+            { name: '에넥스 아르테 호텔형 패브릭 침대 SS (낮은 헤드보드)', store: '오늘의집', price: '454,500원', badge: '베이지·라이트블루 · 프레임만(매트리스 별도) · 무료배송(지방 차등·제주/도서산간 불가) · 반품 20만원 · 리뷰 0', url: 'https://ozip.me/EMgE1NZ?af', thumb: 'thumbs/ohou-3365966.jpg' },
+            { name: '올쏘퍼니처 베아 고무나무 원목 서랍형 책상 1200', store: '오늘의집', price: '109,000원', badge: '쿠폰가 106,000원 · 배송비 20,000원 착불 · 내추럴/다크브라운 · 1200×600×750 · 리뷰 374', url: 'https://ozip.me/a4Oesse?af', thumb: 'thumbs/ohou-3246999.jpg' },
+            { name: '벤티스가구 로미 고무나무 원목 패브릭 암체어 (3컬러)', store: '오늘의집', price: '203,000원', badge: '크림베이지·트러플브라운·딥그레이 · 무료배송(수도권 외 추가) · W525×D630 · 반품 10만원 · 리뷰 0', url: 'https://ozip.me/9xnERgQ?af', thumb: 'thumbs/ohou-2657008.jpg' },
+            { name: '미아트 보비쥬카페트 체드 인테리어 카페트 200×300 (베이지 외 5색)', store: '오늘의집', price: '161,900원', badge: '단모 카페트 · 무료배송(도서산간 불가) · 반품 2만원 · 리뷰 0', url: 'https://ozip.me/stspT6P?af', thumb: 'thumbs/ohou-1667416.jpg' },
+            { name: '올쏘퍼니처 아이비 1단 원목 침대 협탁', store: '오늘의집', price: '49,900원', badge: '내추럴·브라운 · 배송비 개당 11,000원 선결제 · 반품 3만원 · 리뷰 300', url: 'https://ozip.me/22gCnzt?af', thumb: 'thumbs/ohou-2348676.jpg' },
+            { name: '삼성인테리어조명 주디 단스탠드 패브릭 주름갓', store: '오늘의집', price: '37,400원', badge: 'LED 전구 사은품 포함 · 배송비 3,500원(5만원 이상 무료) · 골드/크롬 · 리뷰 16', url: 'https://ozip.me/PtCzNlq?af', thumb: 'thumbs/ohou-1634649.jpg' },
+            { name: '까사엘 에블린A 속지커튼 베이지 (쉬어 커튼)', store: '오늘의집', price: '56,800원', badge: '주문제작(주름·사이즈 옵션 선택) · 무료배송(제주 3,000원) · 반품 4,000원 · 리뷰 0', url: 'https://ozip.me/yeoZVCq?af', thumb: 'thumbs/ohou-4319081.jpg' },
+            { name: '이븐폴 자작나무 린넨 침구세트 S/Q/K (밝은베이지)', store: '오늘의집', price: '143,100원~', badge: '이불커버+베개커버 세트(이불솜 별도) · 린넨 45% 혼방 · 무료배송(제주 3,000원) · 리뷰 0', url: 'https://ozip.me/MCikBSn?af', thumb: 'thumbs/ohou-700651.jpg' },
+            { name: '까사미아 플리트 린넨 쿠션커버 핑크 50×50', store: '오늘의집', price: '35,000원', badge: '쿠폰가 29,750원 · 커버만(쿠션솜 별도) · 린넨 100% · 무료배송·제주/도서산간 불가', url: 'https://ozip.me/knhJzxE?af', thumb: 'thumbs/ohou-3277976.jpg' }
           ],
           disclosure: '일부 링크는 오늘의집 큐레이터 활동으로 일정액의 수수료를 제공받습니다. 가격·옵션·재고·배송비는 판매처 사정에 따라 달라질 수 있습니다.'
         },
@@ -1910,16 +1994,16 @@
           cover: 'daughter-room-ep3-cover.jpg',
           note: "※ 영상 속 실제 제품이 아닌 '비슷한 제품'으로 정리했습니다. 2026-12-30 오늘의집 실측 기준으로, 표시가는 최소 옵션 기준입니다. 옵션·배송비·재고는 판매 페이지에서 확인하세요. 쿠팡 파트너스는 사이트 접속 차단으로 이번 편에서는 제외했고, 네이버 링크는 최저가 확정 후 반영 예정입니다.",
           items: [
-            { name: '새로고침 프리미엄 3T 데코타일 우드 (9colors) 1박스 19p', store: '오늘의집', price: '45,900원~', badge: '1박스=1평(19p) 단위 · 무료배송 · 16:00 전 오늘 출발 · 직사각 플랭크형(헤링본 전용 타일은 아님)', url: 'https://ozip.me/Xz8WX4S?af' },
-            { name: '보루네오 하우스 슬림뷰 화장대 작은방 붙박이장 (1300mm)', store: '오늘의집', price: '822,400원~', badge: '1200mm 787,500~1800mm 1,008,300원 · 크림화이트·화이트·웜베이지(베이비핑크 미운영) · 무료배송·제주/도서산간 불가 · 반품 20만원', url: 'https://ozip.me/Rv9cEyJ?af' },
-            { name: '모노그루브 모드릭 수납 화장대 600/800 아치형 거울 (템바형)', store: '오늘의집', price: '119,000원', badge: '600 심플 99,000 / 600 템바 119,000 / 800 139,000~159,000원 · 무료배송·제주/도서산간 불가 · LED 조명 거울 아님', url: 'https://ozip.me/M1UtjiM?af' },
-            { name: '인블루가구 버디 수납 스툴 원형 부클레 패브릭', store: '오늘의집', price: '47,000원', badge: '수납형 47,000 / 기본형 43,000원 · 배송비 개당 5,000원 선결제 · 수납형 화이트 품절 이력', url: 'https://ozip.me/EipcRjB?af' },
-            { name: '휴도 JAJA 선유 슬라이딩 서랍 수납헤드 침대 프레임 SS', store: '오늘의집', price: '259,000원', badge: '139,000원은 무헤드 · 수납헤드 259,000 / 매트 포함 299,000~389,000원 · 배송 56,000원 선결제 · 제주/도서산간 불가', url: 'https://ozip.me/VQMcDFX?af' },
-            { name: '우드레이 이든 원형 협탁 사이드테이블 (M 395mm)', store: '오늘의집', price: '34,800원', badge: 'S 295mm 24,800 / M 395mm 34,800 / L 600mm 44,800원 · 배송비 개당 5,000원 선결제 · 오크 단일', url: 'https://ozip.me/eP3mK3r?af' },
-            { name: '이앤 엔틱조명 LED스탠드 레트로아치형 (황동 핸드메이드)', store: '오늘의집', price: '179,800원', badge: '무료배송(제주 5,000원) · 옵션 1개 · 리뷰 0 · 전구/LED 포함 여부 상세 확인', url: 'https://ozip.me/Il03MP2?af' },
-            { name: '포스터메이커스 감성색채 추상화 핑크 캔버스 액자 (30호 909×651)', store: '오늘의집', price: '149,000원', badge: '6호 39,000~50호 229,000원 · 배송비 3,000원 · 액자 형태 7종(캔버스/알루미늄 6색) 선택 · 리뷰 0', url: 'https://ozip.me/BTgoolo?af' },
-            { name: '이즈베딩 선염 린넨 워싱 아사 차렵이불세트 (퀸 풀세트)', store: '오늘의집', price: '82,500원', badge: '39,500원은 S/SS 이불+베개커버1 기준 · Q 풀세트 82,500원 · 배송비 3,000원(7만원 이상 무료) · 린넨 20% 혼방', url: 'https://ozip.me/15ePaT0?af' },
-            { name: '바이아미 린넨 스트라이프 커튼 베이지 (L 100×230)', store: '오늘의집', price: '70,060원', badge: '1장 단위 판매(양쪽 2장 필요) · S 55,810 / M 62,940 / L 70,060원 · 무료배송(제주 5,000원) · 암막 아님', url: 'https://ozip.me/bBfTbBE?af' }
+            { name: '새로고침 프리미엄 3T 데코타일 우드 (9colors) 1박스 19p', store: '오늘의집', price: '45,900원~', badge: '1박스=1평(19p) 단위 · 무료배송 · 16:00 전 오늘 출발 · 직사각 플랭크형(헤링본 전용 타일은 아님)', url: 'https://ozip.me/Xz8WX4S?af', thumb: 'thumbs/ohou-3085508.jpg' },
+            { name: '보루네오 하우스 슬림뷰 화장대 작은방 붙박이장 (1300mm)', store: '오늘의집', price: '822,400원~', badge: '1200mm 787,500~1800mm 1,008,300원 · 크림화이트·화이트·웜베이지(베이비핑크 미운영) · 무료배송·제주/도서산간 불가 · 반품 20만원', url: 'https://ozip.me/Rv9cEyJ?af', thumb: 'thumbs/ohou-3431311.jpg' },
+            { name: '모노그루브 모드릭 수납 화장대 600/800 아치형 거울 (템바형)', store: '오늘의집', price: '119,000원', badge: '600 심플 99,000 / 600 템바 119,000 / 800 139,000~159,000원 · 무료배송·제주/도서산간 불가 · LED 조명 거울 아님', url: 'https://ozip.me/M1UtjiM?af', thumb: 'thumbs/ohou-4234219.jpg' },
+            { name: '인블루가구 버디 수납 스툴 원형 부클레 패브릭', store: '오늘의집', price: '47,000원', badge: '수납형 47,000 / 기본형 43,000원 · 배송비 개당 5,000원 선결제 · 수납형 화이트 품절 이력', url: 'https://ozip.me/EipcRjB?af', thumb: 'thumbs/ohou-2396445.jpg' },
+            { name: '휴도 JAJA 선유 슬라이딩 서랍 수납헤드 침대 프레임 SS', store: '오늘의집', price: '259,000원', badge: '139,000원은 무헤드 · 수납헤드 259,000 / 매트 포함 299,000~389,000원 · 배송 56,000원 선결제 · 제주/도서산간 불가', url: 'https://ozip.me/VQMcDFX?af', thumb: 'thumbs/ohou-3778897.jpg' },
+            { name: '우드레이 이든 원형 협탁 사이드테이블 (M 395mm)', store: '오늘의집', price: '34,800원', badge: 'S 295mm 24,800 / M 395mm 34,800 / L 600mm 44,800원 · 배송비 개당 5,000원 선결제 · 오크 단일', url: 'https://ozip.me/eP3mK3r?af', thumb: 'thumbs/ohou-368525.jpg' },
+            { name: '이앤 엔틱조명 LED스탠드 레트로아치형 (황동 핸드메이드)', store: '오늘의집', price: '179,800원', badge: '무료배송(제주 5,000원) · 옵션 1개 · 리뷰 0 · 전구/LED 포함 여부 상세 확인', url: 'https://ozip.me/Il03MP2?af', thumb: 'thumbs/ohou-1121348.jpg' },
+            { name: '포스터메이커스 감성색채 추상화 핑크 캔버스 액자 (30호 909×651)', store: '오늘의집', price: '149,000원', badge: '6호 39,000~50호 229,000원 · 배송비 3,000원 · 액자 형태 7종(캔버스/알루미늄 6색) 선택 · 리뷰 0', url: 'https://ozip.me/BTgoolo?af', thumb: 'thumbs/ohou-4031156.jpg' },
+            { name: '이즈베딩 선염 린넨 워싱 아사 차렵이불세트 (퀸 풀세트)', store: '오늘의집', price: '82,500원', badge: '39,500원은 S/SS 이불+베개커버1 기준 · Q 풀세트 82,500원 · 배송비 3,000원(7만원 이상 무료) · 린넨 20% 혼방', url: 'https://ozip.me/15ePaT0?af', thumb: 'thumbs/ohou-1437762.jpg' },
+            { name: '바이아미 린넨 스트라이프 커튼 베이지 (L 100×230)', store: '오늘의집', price: '70,060원', badge: '1장 단위 판매(양쪽 2장 필요) · S 55,810 / M 62,940 / L 70,060원 · 무료배송(제주 5,000원) · 암막 아님', url: 'https://ozip.me/bBfTbBE?af', thumb: 'thumbs/ohou-2360025.jpg' }
           ],
           disclosure: '일부 링크는 오늘의집 큐레이터 활동으로 일정액의 수수료를 제공받습니다. 가격·옵션·재고·배송비는 판매처 사정에 따라 달라질 수 있습니다.'
         },
@@ -1931,16 +2015,16 @@
           cover: 'son-room-ep2-calm.jpg',
           note: "※ 영상 속 실제 제품이 아닌 '비슷한 제품'으로 정리했습니다. 네이버 링크 상품은 실제 옵션·배송비를 확인하지 않았으니 판매 페이지에서 확인하세요. 5번 러그는 제휴 단축링크가 접속 불가여서 오늘의집 링크로 연결했습니다.",
           items: [
-            { name: '유리도어 옷장', store: '네이버', price: '259,000원', badge: '실제 옵션·배송비는 판매 페이지 확인', url: 'https://naver.me/xy7Y7WyE' },
-            { name: '수납+책상 일체형 (붙박이 책상세트)', store: '네이버', price: '81,280원', badge: '실제 옵션·배송비는 판매 페이지 확인', url: 'https://naver.me/GAruYh5m' },
-            { name: '웰퍼니쳐 블록버스터 패브릭 침대프레임 SS (일반헤드·아이보리)', store: '오늘의집', price: '219,000원', badge: '일반헤드 SS · 무료배송 · 제주/도서산간 불가 · 139,000원은 무헤드 옵션', url: 'https://ozip.me/52p1MNx?af' },
-            { name: '모노그루브 티모 체어 패브릭 1+1 (2개 세트)', store: '오늘의집', price: '109,000원', badge: '1+1 2개 세트(개당 54,500원) · 무료배송 · 제주/도서산간 불가 · 베이지·브라운만 재고', url: 'https://ozip.me/5TzwEfb?af' },
-            { name: '드파인 하이랜드 루프 사이잘룩 우븐 러그', store: '오늘의집', price: '79,000원~', badge: '100×140 79,000원 · 160×230 159,000원 · 무료배송(제주·도서산간 +10,000원)', url: 'https://ozip.me/24fuyXe?af' },
-            { name: '나무뜰 윈디 원목 협탁 (투서랍 높은형)', store: '오늘의집', price: '34,900원', badge: '투서랍 높은 원목 · 배송비 별도 · 제주/도서산간 불가', url: 'https://ozip.me/lMYYZbt?af' },
-            { name: '버섯 스탠드 조명 (무드등)', store: '네이버', price: '16,900원', badge: '실제 옵션·배송비는 판매 페이지 확인', url: 'https://naver.me/FCZD78DN' },
-            { name: '이케아 포르소 단스탠드 독서등 (블랙)', store: '오늘의집', price: '36,900원', badge: '블랙 옵션 · 배송비 개당 3,900원 선결제 · 전구 불포함 · 도서산간 불가', url: 'https://ozip.me/gGkzTUe?af' },
-            { name: '암막+쉬어 커튼 세트', store: '네이버', price: '49,900원', badge: '실제 옵션·배송비는 판매 페이지 확인', url: 'https://naver.me/FXnyqoKG' },
-            { name: '템바보드 벽패널 (붙이는 셀프시공)', store: '네이버', price: '42,000원', badge: '실제 옵션·배송비는 판매 페이지 확인', url: 'https://naver.me/5ECzVBVZ' }
+            { name: '유리도어 옷장', store: '네이버', price: '259,000원', badge: '실제 옵션·배송비는 판매 페이지 확인', url: 'https://naver.me/xy7Y7WyE', thumb: 'thumbs/naver-11605207026.jpg' },
+            { name: '수납+책상 일체형 (붙박이 책상세트)', store: '네이버', price: '81,280원', badge: '실제 옵션·배송비는 판매 페이지 확인', url: 'https://naver.me/GAruYh5m', thumb: 'thumbs/naver-13648646480.jpg' },
+            { name: '웰퍼니쳐 블록버스터 패브릭 침대프레임 SS (일반헤드·아이보리)', store: '오늘의집', price: '219,000원', badge: '일반헤드 SS · 무료배송 · 제주/도서산간 불가 · 139,000원은 무헤드 옵션', url: 'https://ozip.me/52p1MNx?af', thumb: 'thumbs/ohou-3966921.jpg' },
+            { name: '모노그루브 티모 체어 패브릭 1+1 (2개 세트)', store: '오늘의집', price: '109,000원', badge: '1+1 2개 세트(개당 54,500원) · 무료배송 · 제주/도서산간 불가 · 베이지·브라운만 재고', url: 'https://ozip.me/5TzwEfb?af', thumb: 'thumbs/ohou-4106170.jpg' },
+            { name: '드파인 하이랜드 루프 사이잘룩 우븐 러그', store: '오늘의집', price: '79,000원~', badge: '100×140 79,000원 · 160×230 159,000원 · 무료배송(제주·도서산간 +10,000원)', url: 'https://ozip.me/24fuyXe?af', thumb: 'thumbs/ohou-3316539.jpg' },
+            { name: '나무뜰 윈디 원목 협탁 (투서랍 높은형)', store: '오늘의집', price: '34,900원', badge: '투서랍 높은 원목 · 배송비 별도 · 제주/도서산간 불가', url: 'https://ozip.me/lMYYZbt?af', thumb: 'thumbs/ohou-487973.jpg' },
+            { name: '버섯 스탠드 조명 (무드등)', store: '네이버', price: '16,900원', badge: '실제 옵션·배송비는 판매 페이지 확인', url: 'https://naver.me/FCZD78DN', thumb: 'thumbs/naver-12701393564.jpg' },
+            { name: '이케아 포르소 단스탠드 독서등 (블랙)', store: '오늘의집', price: '36,900원', badge: '블랙 옵션 · 배송비 개당 3,900원 선결제 · 전구 불포함 · 도서산간 불가', url: 'https://ozip.me/gGkzTUe?af', thumb: 'thumbs/ohou-1020819.jpg' },
+            { name: '암막+쉬어 커튼 세트', store: '네이버', price: '49,900원', badge: '실제 옵션·배송비는 판매 페이지 확인', url: 'https://naver.me/FXnyqoKG', thumb: 'thumbs/naver-9609234034.jpg' },
+            { name: '템바보드 벽패널 (붙이는 셀프시공)', store: '네이버', price: '42,000원', badge: '실제 옵션·배송비는 판매 페이지 확인', url: 'https://naver.me/5ECzVBVZ', thumb: 'thumbs/naver-13340106437.jpg' }
           ],
           disclosure: '일부 링크는 네이버 쇼핑커넥트·오늘의집 큐레이터 활동으로 일정액의 수수료를 제공받습니다. 가격·옵션·재고·배송비는 판매처 사정에 따라 달라질 수 있습니다.'
         },
@@ -1960,13 +2044,13 @@
             url: 'https://www.instagram.com/p/DhepJD1j5mA/'
           },
           items: [
-            { name: '엔아이 갤러리 무드 유리도어 빌트인 붙박이장 조명형', store: '오늘의집', price: '20만 원대', badge: '서울·경기 외 차등 배송', url: 'https://ozip.me/yS19hpa?af' },
-            { name: '골든스트릿 레벨업 E0 수납계단형 철제 벙커침대 SS 블랙', store: '오늘의집', price: '30만 원대', badge: '배송비 5만 원 착불', url: 'https://ozip.me/hnkrSuM?af' },
-            { name: '우아미가구 네우 3단 광폭 와이드 서랍장 1200', store: '쿠팡', price: '20만 원대', badge: '그레이 옵션 없음', url: 'https://link.coupang.com/a/jP0wtGde1s' },
-            { name: '투에스리빙 게이밍 컴퓨터 책상 1600', store: '쿠팡', price: '7만 원대', badge: '블랙1600 일시품절 · 우드 재고 있음', url: 'https://link.coupang.com/a/jP0zZ6dUGG' },
-            { name: '레퓰리 게이밍 의자 리클라이너 블랙', store: '쿠팡', price: '10만 원대', badge: '동일 상품 대체 링크', url: 'https://link.coupang.com/a/jP09dMrpiC' },
-            { name: 'POVEST 북유럽 기하학 패턴 러그 160×230 그레이', store: '쿠팡', price: '3만 원대', badge: '가팡 D-01 대체 추천', url: 'https://link.coupang.com/a/jP0OnF5Iuy' },
-            { name: '머블 원목 벽선반 무지주 무타공', store: '오늘의집', price: '1만 원대', badge: '배송비 3천 원 별도', url: 'https://ozip.me/jO8GGSc?af' }
+            { name: '엔아이 갤러리 무드 유리도어 빌트인 붙박이장 조명형', store: '오늘의집', price: '20만 원대', badge: '서울·경기 외 차등 배송', url: 'https://ozip.me/yS19hpa?af', thumb: 'thumbs/ohou-3964971.jpg' },
+            { name: '골든스트릿 레벨업 E0 수납계단형 철제 벙커침대 SS 블랙', store: '오늘의집', price: '30만 원대', badge: '배송비 5만 원 착불', url: 'https://ozip.me/hnkrSuM?af', thumb: 'thumbs/ohou-158013.jpg' },
+            { name: '우아미가구 네우 3단 광폭 와이드 서랍장 1200', store: '쿠팡', price: '20만 원대', badge: '그레이 옵션 없음', url: 'https://link.coupang.com/a/jP0wtGde1s', thumb: 'thumbs/coupang-9731406458.jpg' },
+            { name: '투에스리빙 게이밍 컴퓨터 책상 1600', store: '쿠팡', price: '7만 원대', badge: '블랙1600 일시품절 · 우드 재고 있음', url: 'https://link.coupang.com/a/jP0zZ6dUGG', thumb: 'thumbs/coupang-8183325775.jpg' },
+            { name: '레퓰리 게이밍 의자 리클라이너 블랙', store: '쿠팡', price: '10만 원대', badge: '동일 상품 대체 링크', url: 'https://link.coupang.com/a/jP09dMrpiC', thumb: 'thumbs/coupang-8950538494.jpg' },
+            { name: 'POVEST 북유럽 기하학 패턴 러그 160×230 그레이', store: '쿠팡', price: '3만 원대', badge: '가팡 D-01 대체 추천', url: 'https://link.coupang.com/a/jP0OnF5Iuy', thumb: 'thumbs/coupang-9637190490.jpg' },
+            { name: '머블 원목 벽선반 무지주 무타공', store: '오늘의집', price: '1만 원대', badge: '배송비 3천 원 별도', url: 'https://ozip.me/jO8GGSc?af', thumb: 'thumbs/ohou-1308776.jpg' }
           ],
           disclosure: '일부 링크는 쿠팡 파트너스·오늘의집 큐레이터 활동으로 일정액의 수수료를 제공받습니다. 가격·재고는 수시 변동됩니다.'
         }
@@ -1977,6 +2061,14 @@
         if (className) node.className = className;
         if (text !== undefined && text !== null) node.textContent = text;
         return node;
+      }
+
+      // 실물 사진을 확보하지 못한 상품용 최소 플레이스홀더(매장 이니셜)
+      function storeMark(store) {
+        if (store === '쿠팡') return '쿠';
+        if (store === '오늘의집') return '오';
+        if (store === '네이버') return 'N';
+        return String(store || '?').charAt(0);
       }
 
       function cardOrder(ep) {
@@ -2064,6 +2156,24 @@
             link.target = '_blank';
             link.rel = 'noopener noreferrer';
 
+            if (item.thumb) {
+              var thumbImg = el('img', 'ep-item-thumb');
+              thumbImg.src = item.thumb;
+              thumbImg.alt = item.name + ' 상품 사진';
+              thumbImg.width = 56;
+              thumbImg.height = 56;
+              thumbImg.loading = 'lazy';
+              thumbImg.decoding = 'async';
+              link.appendChild(thumbImg);
+            } else {
+              var ph = el('span', 'ep-item-thumb ph', storeMark(item.store));
+              ph.setAttribute('data-store', item.store || '');
+              ph.setAttribute('aria-hidden', 'true');
+              link.appendChild(ph);
+            }
+
+            var main = el('span', 'ep-item-main');
+
             var top = el('span', 'ep-item-top');
             top.appendChild(el('span', 'ep-item-num', String(index + 1)));
             top.appendChild(el('span', 'ep-item-store', item.store));
@@ -2071,15 +2181,17 @@
             var itemArrow = el('span', 'ep-item-arrow', '→');
             itemArrow.setAttribute('aria-hidden', 'true');
             top.appendChild(itemArrow);
-            link.appendChild(top);
+            main.appendChild(top);
 
-            link.appendChild(el('span', 'ep-item-title', item.name));
+            main.appendChild(el('span', 'ep-item-title', item.name));
 
             if (item.badge) {
               var foot = el('span', 'ep-item-foot');
               foot.appendChild(el('span', 'ep-warn', item.badge));
-              link.appendChild(foot);
+              main.appendChild(foot);
             }
+
+            link.appendChild(main);
 
             li.appendChild(link);
             listEl.appendChild(li);
