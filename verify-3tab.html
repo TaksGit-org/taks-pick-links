@@ -817,7 +817,7 @@ window.addEventListener('unhandledrejection', function (e) { window.__errs.push(
       scroll-snap-align: start;
       display: flex;
       align-items: center;
-      gap: 9px;
+      gap: 8px;
       padding: 8px;
       border: 1px solid var(--border);
       border-radius: 14px;
@@ -838,9 +838,9 @@ window.addEventListener('unhandledrejection', function (e) { window.__errs.push(
 
     .latest-thumb {
       flex: 0 0 auto;
-      width: 46px;
-      height: 46px;
-      border-radius: 10px;
+      width: 40px;
+      height: 40px;
+      border-radius: 9px;
       object-fit: cover;
       object-position: center 55%;
       background: var(--surface);
@@ -884,22 +884,18 @@ window.addEventListener('unhandledrejection', function (e) { window.__errs.push(
       white-space: nowrap;
     }
 
-    .latest-arrow {
-      flex: 0 0 auto;
-      color: var(--accent);
-      font-size: 14px;
-      font-weight: 700;
-      line-height: 1;
-    }
-
     @media (max-width: 360px) {
       .main-tab {
         font-size: 13px;
       }
 
       .latest-thumb {
-        width: 40px;
-        height: 40px;
+        width: 32px;
+        height: 32px;
+      }
+
+      .latest-kicker {
+        display: none;
       }
     }
 
@@ -1822,7 +1818,7 @@ window.addEventListener('unhandledrejection', function (e) { window.__errs.push(
           sort: 890,
           episode: '세트',
           badge: '콜라보 · 확장화장대',
-          short: '확장형 화장대 + 5단 트롤리',
+          short: '확장형 화장대 + 트롤리',
           title: '좁은 방 1평 대변신 — 확장형 수납 데스크 화장대 + 5단 이동식 트롤리',
           cover: 'vanity-collab-cover.jpg',
           note: "※ 영상 v3는 2026-12-31 제작 중이라 커버는 임시본입니다. 2026-12-31 KST 실측 기준이며, 1번 올쏘퍼니처는 옵션(3단 600 vs 6단 1200)에 따라 가격 차이가 크고 배송비 30,000원 착불·제주/도서산간 배송 불가·약 20일 소요(1/20(수) 이내 도착 예정)를 꼭 확인하세요. 2번 쿠팡 상품은 쿠팡 상세페이지 접속 제한(403)으로 실시간 가격·재고를 직접 확인하지 못해 가격대만 표기했습니다. 일부 링크는 제휴 활동으로 일정액의 수수료를 제공받을 수 있습니다.",
@@ -2153,11 +2149,10 @@ window.addEventListener('unhandledrejection', function (e) { window.__errs.push(
           }
 
           var info = el('span', 'latest-info');
-          info.appendChild(el('span', 'latest-kicker', ep.episode + ' · 새 세트'));
+          info.appendChild(el('span', 'latest-kicker', '콜라보 세트'));
           info.appendChild(el('span', 'latest-name', ep.short || ep.title));
           info.appendChild(el('span', 'latest-meta', '아이템 ' + ep.items.length + '종'));
           btn.appendChild(info);
-          btn.appendChild(el('span', 'latest-arrow', '→'));
 
           btn.addEventListener('click', function () { openSet(ep.id); });
           latestTrack.appendChild(btn);
