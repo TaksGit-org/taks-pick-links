@@ -420,7 +420,7 @@
 
     .tab-track {
       display: grid;
-      grid-template-columns: 1fr 1fr;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
       gap: 4px;
       padding: 4px;
       background: var(--surface-soft);
@@ -428,7 +428,10 @@
     }
 
     .main-tab {
+      min-width: 0;
       min-height: 44px;
+      padding: 0 4px;
+      white-space: nowrap;
       border: 0;
       border-radius: 10px;
       background: transparent;
@@ -737,6 +740,158 @@
       line-height: 1.55;
     }
 
+    /* 🔥 최신 세트 배너 (단품 템 상단) */
+    .latest-sets {
+      margin: 0 0 14px;
+      padding: 11px 12px 12px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      box-shadow: var(--shadow);
+    }
+
+    .latest-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 8px;
+      padding-left: 2px;
+    }
+
+    .latest-title {
+      font-size: 13.5px;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+      white-space: nowrap;
+    }
+
+    .latest-more {
+      flex: 0 0 auto;
+      min-height: 32px;
+      margin: -6px -4px -6px 0;
+      padding: 4px 8px;
+      border: 0;
+      border-radius: 8px;
+      background: transparent;
+      color: var(--accent);
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      white-space: nowrap;
+      cursor: pointer;
+      -webkit-appearance: none;
+      appearance: none;
+    }
+
+    .latest-more:active {
+      background: var(--surface-soft);
+    }
+
+    .latest-track {
+      display: flex;
+      gap: 8px;
+      min-width: 0;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+      padding: 1px 1px 2px;
+    }
+
+    .latest-track::-webkit-scrollbar {
+      display: none;
+    }
+
+    .latest-card {
+      flex: 1 1 0;
+      min-width: 0;
+      scroll-snap-align: start;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      background: var(--surface-soft);
+      color: inherit;
+      font-family: inherit;
+      text-align: left;
+      cursor: pointer;
+      -webkit-appearance: none;
+      appearance: none;
+      transition: transform 0.12s ease, border-color 0.12s ease;
+    }
+
+    .latest-card:active {
+      transform: scale(0.98);
+      border-color: var(--accent);
+    }
+
+    .latest-thumb {
+      flex: 0 0 auto;
+      width: 40px;
+      height: 40px;
+      border-radius: 9px;
+      object-fit: cover;
+      object-position: center 55%;
+      background: var(--surface);
+      border: 1px solid var(--border);
+    }
+
+    .latest-info {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      flex: 1;
+      min-width: 0;
+    }
+
+    .latest-kicker {
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: 0.01em;
+      line-height: 1.3;
+      color: var(--accent);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .latest-name {
+      font-size: 12.5px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      line-height: 1.35;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+      overflow-wrap: anywhere;
+    }
+
+    .latest-meta {
+      font-size: 11px;
+      color: var(--muted);
+      white-space: nowrap;
+    }
+
+    @media (max-width: 360px) {
+      .main-tab {
+        font-size: 13px;
+      }
+
+      .latest-thumb {
+        width: 32px;
+        height: 32px;
+      }
+
+      .latest-kicker {
+        display: none;
+      }
+    }
+
     @media (prefers-color-scheme: dark) {
       .ep-card.open {
         border-color: rgba(82, 164, 131, 0.42);
@@ -769,11 +924,21 @@
     <nav class="main-tabs" id="mainTabs" aria-label="메인 탭">
       <div class="tab-track" role="tablist" aria-label="메인 탭">
         <button class="main-tab active" type="button" role="tab" id="tabItems" data-tab="items" aria-selected="true" aria-controls="panelItems">단품 템</button>
+        <button class="main-tab" type="button" role="tab" id="tabSets" data-tab="sets" aria-selected="false" aria-controls="panelSets">세트 템</button>
         <button class="main-tab" type="button" role="tab" id="tabDream" data-tab="dream" aria-selected="false" aria-controls="panelDream">꿈꾸는 집</button>
       </div>
     </nav>
 
     <section class="panel" id="panelItems" role="tabpanel" aria-labelledby="tabItems">
+    <!-- 🔥 최신 세트 배너: SET_ITEMS에서 최신 1~2개만 자동 노출 (스크립트 renderLatestSets) -->
+    <section class="latest-sets" id="latestSets" aria-label="최신 세트">
+      <div class="latest-head">
+        <span class="latest-title">🔥 최신 세트</span>
+        <button class="latest-more" type="button" id="latestMore" aria-controls="panelSets">전체 보기 →</button>
+      </div>
+      <div class="latest-track" id="latestTrack"></div>
+    </section>
+
     <div class="filters">
       <div class="search-box" role="search">
         <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
@@ -1455,10 +1620,19 @@
     </section>
 
     <!-- 꿈꾸는 집: EP.2 ~ EP.50 추가는 index.html 하단 스크립트의 DREAM_EPISODES 배열에 객체 1개를 추가하면 자동 반영됩니다. -->
+    <!-- 세트 템: 새 세트 추가는 하단 스크립트의 SET_ITEMS 배열에 객체 1개를 추가하면 자동 반영(단품 탭 상단 🔥 최신 세트 배너에도 최신 2개 자동 노출). -->
+    <section class="panel" id="panelSets" role="tabpanel" aria-labelledby="tabSets" hidden>
+      <div class="section-label">
+        <span>COLLAB SETS</span>
+        <span id="setCountLabel" aria-live="polite">총 2세트</span>
+      </div>
+      <div class="episodes" id="setCards"></div>
+    </section>
+
     <section class="panel" id="panelDream" role="tabpanel" aria-labelledby="tabDream" hidden>
       <div class="section-label">
-        <span>DREAM HOME &amp; COLLAB</span>
-        <span id="episodeCountLabel" aria-live="polite">총 1편</span>
+        <span>DREAM HOME</span>
+        <span id="episodeCountLabel" aria-live="polite">총 6편</span>
       </div>
       <div class="episodes" id="episodes"></div>
     </section>
@@ -1592,28 +1766,35 @@
 
       render();
 
-      // ===== 메인 탭 · 꿈꾸는 집 =====
+      // ===== 메인 탭 (단품 템 · 세트 템 · 꿈꾸는 집) =====
       var tabsBar = document.getElementById('mainTabs');
       var tabBtns = Array.prototype.slice.call(document.querySelectorAll('.main-tab'));
       var panelItems = document.getElementById('panelItems');
+      var panelSets = document.getElementById('panelSets');
       var panelDream = document.getElementById('panelDream');
+      var setCardsWrap = document.getElementById('setCards');
+      var setCountLabel = document.getElementById('setCountLabel');
       var episodesWrap = document.getElementById('episodes');
       var episodeCountLabel = document.getElementById('episodeCountLabel');
+      var latestTrack = document.getElementById('latestTrack');
+      var latestMore = document.getElementById('latestMore');
       var activeTab = 'items';
 
-      // ▼ 꿈꾸는 집 에피소드 목록: EP.2 ~ EP.50은 이 배열에 객체 1개만 추가하면 [꿈꾸는 집] 탭에 자동 반영됩니다.
-      //   · id: 소문자·숫자 (예: 'ep2') — 해시 딥링크(#ep2)와 아코디언 카드에 사용
-      //   · episode 번호가 큰 에피소드가 자동으로 맨 위에 정렬됩니다. (최신순)
-      //   · 배송비가 따로 붙는 상품은 badge에 배송 조건을 반드시 적습니다.
-      var DREAM_EPISODES = [
+      // ▼ 세트 템 목록: 새 콜라보 세트는 이 배열에 객체 1개만 추가하면 [세트 템] 탭에 자동 반영되고,
+      //   [단품 템] 맨 위 '🔥 최신 세트' 배너에도 최신 2개(sort 또는 id 숫자가 큰 순)가 자동으로 올라옵니다.
+      //   · id: 소문자·숫자 (예: 'homeparty') — 해시 딥링크(#homeparty)와 아코디언 카드에 사용 (TaksFlow DM 링크와 연결!)
+      //   · short: 단품 탭 최신 세트 배너에 보여 줄 짧은 이름
+      //   · sort: 클수록 최신(맨 위 + 배너 노출). 생략 시 id 안의 숫자로 정렬
+      var SET_ITEMS = [
         // ▼ 콜라보 묶음 카드(2026-12-31): 번호(EP.N) 대신 sort 값을 크게 주어 맨 위에 고정. 해시 딥링크는 #homeparty · #vanity.
         // 콜라보 1 [홈파티] — 유튜브 https://youtube.com/shorts/nTNFGBqG-Qk · 틱톡 https://www.tiktok.com/@taks.pick/video/7725307023985806598 (2026-12-31 공개)
         // 커버는 공식 커버(1080×1920)를 720×1280으로 축소 — 목록 썸네일은 정사각 크롭(center 60%)으로 보입니다.
         {
           id: 'homeparty',
           sort: 900,
-          episode: '콜라보',
+          episode: '세트',
           badge: '콜라보 · 신년 홈파티 3종',
+          short: '신년 홈파티 3종',
           title: '신년 홈파티 시작부터 뒷정리까지 — 2구 인덕션 · 자동 센서 휴지통 20L · 확장형 식기건조대',
           cover: 'homeparty-collab-cover.jpg',
           note: "※ 2026-12-31 KST 실측 기준. 2번·3번은 오늘의딜 상품으로 2026-12-31 23:59 마감(마감 후 가격·쿠폰·혜택 변동 가능). 1번 쿠팡 상품은 쿠팡 상세페이지 접속 제한(403)으로 실시간 가격·재고를 직접 확인하지 못해 가격대만 표기했고, 가격은 수시로 변동됩니다. 표시가는 최소 옵션 기준입니다. 일부 링크는 제휴 활동으로 일정액의 수수료를 제공받을 수 있습니다.",
@@ -1628,8 +1809,9 @@
         {
           id: 'vanity',
           sort: 890,
-          episode: '콜라보',
+          episode: '세트',
           badge: '콜라보 · 확장화장대',
+          short: '확장형 화장대 + 트롤리',
           title: '좁은 방 1평 대변신 — 확장형 수납 데스크 화장대 + 5단 이동식 트롤리',
           cover: 'vanity-collab-cover.jpg',
           note: "※ 영상 v3는 2026-12-31 제작 중이라 커버는 임시본입니다. 2026-12-31 KST 실측 기준이며, 1번 올쏘퍼니처는 옵션(3단 600 vs 6단 1200)에 따라 가격 차이가 크고 배송비 30,000원 착불·제주/도서산간 배송 불가·약 20일 소요(1/20(수) 이내 도착 예정)를 꼭 확인하세요. 2번 쿠팡 상품은 쿠팡 상세페이지 접속 제한(403)으로 실시간 가격·재고를 직접 확인하지 못해 가격대만 표기했습니다. 일부 링크는 제휴 활동으로 일정액의 수수료를 제공받을 수 있습니다.",
@@ -1639,6 +1821,13 @@
           ],
           disclosure: '※ 쿠팡 파트너스·오늘의집 큐레이터 활동의 일환으로 일정액의 수수료를 제공받습니다.'
         },
+      ];
+
+      // ▼ 꿈꾸는 집 에피소드 목록: EP.2 ~ EP.50은 이 배열에 객체 1개만 추가하면 [꿈꾸는 집] 탭에 자동 반영됩니다.
+      //   · id: 소문자·숫자 (예: 'ep2') — 해시 딥링크(#ep2)와 아코디언 카드에 사용
+      //   · episode 번호가 큰 에피소드가 자동으로 맨 위에 정렬됩니다. (최신순)
+      //   · 배송비가 따로 붙는 상품은 badge에 배송 조건을 반드시 적습니다.
+      var DREAM_EPISODES = [
         // EP.6 커버는 영상 완성샷 프레임 임시본(son-room-ep6-cover.jpg) — 뮤즈 확정 커버 수신 시 교체
         {
           id: 'ep6',
@@ -1790,19 +1979,25 @@
         return node;
       }
 
-      function episodeNumber(ep) {
+      function cardOrder(ep) {
         if (typeof ep.sort === 'number') return ep.sort;
         var match = String(ep.id || '').match(/(\d+)/);
         return match ? Number(match[1]) : 0;
       }
 
-      var episodes = DREAM_EPISODES.slice().sort(function (a, b) {
-        return episodeNumber(b) - episodeNumber(a);
-      });
+      function sortedCopy(list) {
+        return list.slice().sort(function (a, b) {
+          return cardOrder(b) - cardOrder(a);
+        });
+      }
 
-      function renderEpisodes() {
-        episodesWrap.innerHTML = '';
-        episodes.forEach(function (ep) {
+      var sets = sortedCopy(SET_ITEMS);
+      var episodes = sortedCopy(DREAM_EPISODES);
+
+      // 세트 템 · 꿈꾸는 집 공용 아코디언 카드 렌더러
+      function renderCollection(list, wrapper) {
+        wrapper.innerHTML = '';
+        list.forEach(function (ep) {
           var card = el('article', 'ep-card');
           card.id = ep.id;
           card.setAttribute('data-episode', ep.id);
@@ -1815,7 +2010,7 @@
           if (ep.cover) {
             var cover = el('img', 'ep-cover');
             cover.src = ep.cover;
-            cover.alt = ep.episode + ' ' + ep.title + ' 대표 이미지';
+            cover.alt = (ep.episode ? ep.episode + ' ' : '') + ep.title + ' 대표 이미지';
             cover.loading = 'lazy';
             head.appendChild(cover);
           }
@@ -1835,7 +2030,7 @@
           body.id = ep.id + '-body';
           body.hidden = true;
 
-          body.appendChild(el('p', 'ep-note', ep.note));
+          if (ep.note) body.appendChild(el('p', 'ep-note', ep.note));
 
           if (ep.blog) {
             var blogLink = el('a', 'ep-cta');
@@ -1861,7 +2056,7 @@
             body.appendChild(igLink);
           }
 
-          var list = el('ol', 'ep-items');
+          var listEl = el('ol', 'ep-items');
           ep.items.forEach(function (item, index) {
             var li = document.createElement('li');
             var link = el('a', 'ep-item');
@@ -1887,9 +2082,9 @@
             }
 
             li.appendChild(link);
-            list.appendChild(li);
+            listEl.appendChild(li);
           });
-          body.appendChild(list);
+          body.appendChild(listEl);
 
           if (ep.disclosure) {
             body.appendChild(el('p', 'ep-disclosure', ep.disclosure));
@@ -1897,7 +2092,7 @@
 
           head.addEventListener('click', function () {
             var willOpen = !card.classList.contains('open');
-            toggleEpisode(card, willOpen);
+            toggleEpisode(card, willOpen, wrapper);
             if (willOpen) {
               try {
                 history.replaceState(null, '', location.pathname + location.search + '#' + ep.id);
@@ -1907,14 +2102,13 @@
 
           card.appendChild(head);
           card.appendChild(body);
-          episodesWrap.appendChild(card);
+          wrapper.appendChild(card);
         });
-
-        episodeCountLabel.textContent = '총 ' + episodes.length + '편';
       }
 
-      function toggleEpisode(card, open) {
-        var allCards = Array.prototype.slice.call(episodesWrap.querySelectorAll('.ep-card'));
+      function toggleEpisode(card, open, wrapper) {
+        var scope = wrapper || episodesWrap;
+        var allCards = Array.prototype.slice.call(scope.querySelectorAll('.ep-card'));
         allCards.forEach(function (item) {
           var isOpen = item === card && open;
           item.classList.toggle('open', isOpen);
@@ -1922,6 +2116,55 @@
           var body = item.querySelector('.ep-body');
           if (head) head.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
           if (body) body.hidden = !isOpen;
+        });
+      }
+
+      // ===== 🔥 최신 세트 배너 (단품 템 상단) =====
+      // SET_ITEMS가 50개로 늘어나도 항상 최신 2개만 노출
+      var LATEST_SET_LIMIT = 2;
+
+      function renderLatestSets() {
+        if (!latestTrack) return;
+        latestTrack.innerHTML = '';
+        var latest = sets.slice(0, LATEST_SET_LIMIT);
+        latest.forEach(function (ep) {
+          var btn = el('button', 'latest-card');
+          btn.type = 'button';
+          btn.setAttribute('data-set-id', ep.id);
+          btn.setAttribute('aria-label', '최신 세트 ' + (ep.short || ep.title) + ' — 세트 템에서 바로 열기');
+
+          if (ep.cover) {
+            var thumb = el('img', 'latest-thumb');
+            thumb.src = ep.cover;
+            thumb.alt = '';
+            thumb.loading = 'lazy';
+            btn.appendChild(thumb);
+          }
+
+          var info = el('span', 'latest-info');
+          info.appendChild(el('span', 'latest-kicker', '콜라보 세트'));
+          info.appendChild(el('span', 'latest-name', ep.short || ep.title));
+          info.appendChild(el('span', 'latest-meta', '아이템 ' + ep.items.length + '종'));
+          btn.appendChild(info);
+
+          btn.addEventListener('click', function () { openSet(ep.id); });
+          latestTrack.appendChild(btn);
+        });
+        var section = document.getElementById('latestSets');
+        if (section) section.hidden = latest.length === 0;
+      }
+
+      // 배너 카드 클릭 → 세트 템 탭 이동 + 해당 세트 카드 자동 펼침 + 스크롤
+      function openSet(id) {
+        setTab('sets');
+        var card = document.getElementById(id);
+        if (!card || !card.classList || !card.classList.contains('ep-card')) return;
+        toggleEpisode(card, true, setCardsWrap);
+        try {
+          history.replaceState(null, '', location.pathname + location.search + '#' + id);
+        } catch (error) {}
+        window.requestAnimationFrame(function () {
+          window.requestAnimationFrame(function () { scrollToTarget(card, true); });
         });
       }
 
@@ -1941,28 +2184,40 @@
         window.scrollTo({ top: Math.max(0, y), behavior: smooth ? 'smooth' : 'auto' });
       }
 
-      function isDreamHash(hash) {
-        return /^#(dream|ep|homeparty|vanity)/i.test(hash || '');
+      var panels = { items: panelItems, sets: panelSets, dream: panelDream };
+      var HASH_BY_TAB = { items: '', sets: '#sets', dream: '#dream' };
+
+      // 해시가 어느 탭 소유인지 판별 ('dream' | 'sets' | null)
+      function hashOwner(hash) {
+        if (!hash || hash === '#') return null;
+        var key = hash.replace(/^#/, '').toLowerCase();
+        if (key === 'dream') return 'dream';
+        if (key === 'sets') return 'sets';
+        var node = document.getElementById(key) || document.getElementById(hash.slice(1));
+        if (node && node.classList && node.classList.contains('ep-card')) {
+          return setCardsWrap.contains(node) ? 'sets' : 'dream';
+        }
+        return null;
       }
 
       function setTab(name, silentHash) {
-        activeTab = name === 'dream' ? 'dream' : 'items';
+        activeTab = panels[name] ? name : 'items';
         tabBtns.forEach(function (btn) {
           var on = btn.getAttribute('data-tab') === activeTab;
           btn.classList.toggle('active', on);
           btn.setAttribute('aria-selected', on ? 'true' : 'false');
         });
         panelItems.hidden = activeTab !== 'items';
+        panelSets.hidden = activeTab !== 'sets';
         panelDream.hidden = activeTab !== 'dream';
         if (activeTab === 'items') render();
         if (!silentHash) {
           try {
-            if (activeTab === 'dream') {
-              if (!isDreamHash(location.hash)) {
-                history.replaceState(null, '', location.pathname + location.search + '#dream');
-              }
-            } else if (isDreamHash(location.hash)) {
-              history.replaceState(null, '', location.pathname + location.search);
+            var owner = hashOwner(location.hash);
+            if (activeTab === 'items') {
+              if (owner) history.replaceState(null, '', location.pathname + location.search);
+            } else if (owner !== activeTab) {
+              history.replaceState(null, '', location.pathname + location.search + HASH_BY_TAB[activeTab]);
             }
           } catch (error) {}
         }
@@ -1973,7 +2228,7 @@
         setTab(name);
         if (before === activeTab) return;
         var tabsH = tabsBar ? tabsBar.offsetHeight : 0;
-        var panelTop = (activeTab === 'dream' ? panelDream : panelItems).getBoundingClientRect().top + window.pageYOffset;
+        var panelTop = panels[activeTab].getBoundingClientRect().top + window.pageYOffset;
         if (window.pageYOffset > panelTop - tabsH) {
           window.scrollTo({ top: Math.max(0, panelTop - tabsH - 8), behavior: 'smooth' });
         }
@@ -1982,22 +2237,40 @@
       function applyHash(smooth) {
         var hash = location.hash || '';
 
-        if (isDreamHash(hash)) {
-          setTab('dream', true);
-          var key = hash.replace(/^#/, '').toLowerCase();
-          var card = null;
+        if (!hash || hash === '#') {
+          setTab('items', true);
+          return;
+        }
+
+        var key = hash.replace(/^#/, '').toLowerCase();
+
+        if (key === 'dream' || key === 'sets') {
+          setTab(key, true);
           if (key === 'dream') {
-            card = episodesWrap.querySelector('.ep-card');
-          } else {
-            var found = document.getElementById(key);
-            if (found && found.classList.contains('ep-card')) card = found;
-          }
-          if (card) {
-            toggleEpisode(card, true);
+            var first = episodesWrap.querySelector('.ep-card');
+            if (first) {
+              toggleEpisode(first, true, episodesWrap);
+              window.requestAnimationFrame(function () {
+                window.requestAnimationFrame(function () { scrollToTarget(first, smooth); });
+              });
+            }
+          } else if (smooth) {
             window.requestAnimationFrame(function () {
-              window.requestAnimationFrame(function () { scrollToTarget(card, smooth); });
+              window.requestAnimationFrame(function () { scrollToTarget(panelSets, true); });
             });
           }
+          return;
+        }
+
+        // 세트/에피소드 카드 딥링크 (#homeparty · #vanity · #ep6 등) → 해당 탭 전환 + 카드 자동 펼침 + 스크롤
+        var node = document.getElementById(key) || document.getElementById(hash.slice(1));
+        if (node && node.classList && node.classList.contains('ep-card')) {
+          var inSets = setCardsWrap.contains(node);
+          setTab(inSets ? 'sets' : 'dream', true);
+          toggleEpisode(node, true, inSets ? setCardsWrap : episodesWrap);
+          window.requestAnimationFrame(function () {
+            window.requestAnimationFrame(function () { scrollToTarget(node, smooth); });
+          });
           return;
         }
 
@@ -2014,7 +2287,11 @@
               window.requestAnimationFrame(function () { scrollToTarget(hit, smooth); });
             });
           }
+          return;
         }
+
+        // 알 수 없는 해시: 단품 탭 기본 유지
+        setTab('items', true);
       }
 
       tabBtns.forEach(function (btn) {
@@ -2023,7 +2300,19 @@
         });
       });
 
-      renderEpisodes();
+      if (latestMore) {
+        latestMore.addEventListener('click', function () {
+          selectTab('sets');
+        });
+      }
+
+      renderCollection(sets, setCardsWrap);
+      renderCollection(episodes, episodesWrap);
+      renderLatestSets();
+
+      setCountLabel.textContent = '총 ' + sets.length + '세트';
+      episodeCountLabel.textContent = '총 ' + episodes.length + '편';
+
       syncTabsHeight();
       applyHash(false);
       window.addEventListener('resize', syncTabsHeight);
